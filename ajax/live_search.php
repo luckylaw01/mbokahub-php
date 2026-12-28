@@ -42,7 +42,7 @@ try {
     // 2. Fetch matching Artisans
     if ($type === 'all' || $type === 'artisans') {
         $stmt = $pdo->prepare("
-            SELECT u.id, u.first_name, u.last_name, u.user_name, fp.bio, fp.location, fp.skills, fp.avatar_url, fp.rating, fp.review_count, c.name_en as specialty
+            SELECT u.id, u.first_name, u.last_name, u.user_name, fp.bio, fp.location, fp.skills, fp.avatar_url, fp.rating, fp.review_count, fp.is_verified, fp.tvet_level, c.name_en as specialty
             FROM users u
             JOIN fundi_profiles fp ON u.id = fp.user_id
             LEFT JOIN categories c ON fp.category_id = c.id

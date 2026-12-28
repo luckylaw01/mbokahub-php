@@ -26,7 +26,7 @@ try {
     <div>
         <h2 class="text-4xl font-black text-slate-900 tracking-tight">System Intel</h2>
         <p class="text-slate-500 font-bold flex items-center gap-2">
-            <span class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></span>
+            <span class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></span>
             Node Status: Operational (GMT +3)
         </p>
     </div>
@@ -52,7 +52,7 @@ try {
             </div>
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Active Accounts</p>
             <h3 class="text-4xl font-black text-slate-900 mb-4"><?php echo number_format($user_count); ?></h3>
-            <div class="flex items-center gap-2 text-emerald-500 text-xs font-bold">
+            <div class="flex items-center gap-2 text-orange-500 text-xs font-bold">
                 <i class="fas fa-arrow-up"></i> 12% increase 
                 <span class="text-slate-300 font-medium">this week</span>
             </div>
@@ -61,14 +61,14 @@ try {
 
     <!-- Market Velocity -->
     <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 relative overflow-hidden group">
-        <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-50 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+        <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-50 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
         <div class="relative">
-            <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-100">
+            <div class="w-12 h-12 bg-[#0052A5] text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-900/10">
                 <i class="fas fa-briefcase"></i>
             </div>
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Open Contracts</p>
             <h3 class="text-4xl font-black text-slate-900 mb-4"><?php echo number_format($job_count); ?></h3>
-            <div class="flex items-center gap-2 text-emerald-500 text-xs font-bold">
+            <div class="flex items-center gap-2 text-orange-500 text-xs font-bold">
                 <i class="fas fa-chart-line"></i> Active Market
                 <span class="text-slate-300 font-medium">high signal</span>
             </div>
@@ -128,7 +128,7 @@ try {
                         <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Hirer Account • 2 mins ago</p>
                     </div>
                 </div>
-                <span class="text-xs font-black text-emerald-500 px-3 py-1 bg-emerald-50 rounded-lg">SUCCESS</span>
+                <span class="text-xs font-black text-orange-500 px-3 py-1 bg-blue-50 rounded-lg">SUCCESS</span>
             </div>
 
             <!-- Row 2 -->
@@ -164,7 +164,7 @@ try {
     <!-- Security Module -->
     <div class="bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl">
         <h3 class="text-xl font-black mb-8 flex items-center gap-3">
-            <i class="fas fa-shield-halved text-emerald-500"></i>
+            <i class="fas fa-shield-halved text-orange-500"></i>
             Security Health
         </h3>
         
@@ -173,7 +173,7 @@ try {
                 <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Database Integrity</p>
                 <div class="flex justify-between items-end">
                     <span class="text-lg font-bold">Shield Active</span>
-                    <span class="text-emerald-500 text-xs font-bold">100% HEALTH</span>
+                    <span class="text-orange-500 text-xs font-bold">100% HEALTH</span>
                 </div>
             </div>
 
@@ -187,7 +187,7 @@ try {
 
             <div class="mt-8 pt-8 border-t border-white/10">
                 <p class="text-slate-400 text-xs font-medium mb-6">System access logs show no unauthorized attempts in the last 72 hours.</p>
-                <button class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-sm transition-all">
+                <button class="w-full py-4 bg-[#0052A5] hover:bg-orange-600 text-white rounded-2xl font-black text-sm transition-all">
                     Run Safety Audit
                 </button>
             </div>

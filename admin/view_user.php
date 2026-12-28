@@ -136,7 +136,7 @@ include 'includes/header.php';
                 <div class="space-y-1">
                     <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Access Status</p>
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
+                        <span class="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>
                         <span class="text-lg font-bold text-slate-700">Active Node</span>
                     </div>
                 </div>

@@ -191,7 +191,7 @@ include "includes/header.php";
                             <?php endif; ?>
                         </div>
                         <?php if ($role === "fundi"): ?>
-                        <div class="absolute bottom-1 right-1 md:-bottom-2 md:-right-2 bg-emerald-500 text-white w-8 h-8 md:w-10 md:h-10 rounded-full md:rounded-2xl flex items-center justify-center border-4 border-white shadow-lg z-20">
+                        <div class="absolute bottom-1 right-1 md:-bottom-2 md:-right-2 bg-blue-500 text-white w-8 h-8 md:w-10 md:h-10 rounded-full md:rounded-2xl flex items-center justify-center border-4 border-white shadow-lg z-20">
                             <i class="fas fa-check text-[10px] md:text-xs"></i>
                         </div>
                         <?php elseif ($role === "contractor"): ?>
@@ -216,7 +216,7 @@ include "includes/header.php";
                         <a href="generate_resume.php?id=<?php echo $user_id; ?>" target="_blank" class="flex-1 md:flex-none py-2.5 px-4 md:py-3 md:px-6 bg-indigo-600 text-white rounded-xl md:rounded-2xl font-bold text-[11px] md:text-sm shadow-md hover:bg-indigo-700 transition-all flex items-center justify-center gap-1.5 md:gap-2">
                             <i class="fas fa-file-pdf"></i> Resume
                         </a>
-                        <button onclick="copyPortfolioLink()" class="flex-1 md:flex-none md:w-auto py-2.5 px-4 md:py-3 md:px-6 bg-emerald-50 text-emerald-600 rounded-xl md:rounded-2xl font-bold text-[11px] md:text-sm hover:bg-emerald-100 transition-all flex items-center justify-center gap-1.5 md:gap-2">
+                        <button onclick="copyPortfolioLink()" class="flex-1 md:flex-none md:w-auto py-2.5 px-4 md:py-3 md:px-6 bg-blue-50 text-[#0052A5] rounded-xl md:rounded-2xl font-bold text-[11px] md:text-sm hover:bg-orange-50 transition-all flex items-center justify-center gap-1.5 md:gap-2">
                             <i class="fas fa-share-nodes"></i> Share
                         </button>
                         <?php endif; ?>
@@ -235,14 +235,14 @@ include "includes/header.php";
                     </h2>
                     
                     <?php if ($role === "contractor"): ?>
-                        <p class="text-emerald-600 font-bold mb-1 flex items-center justify-center md:justify-start gap-1.5 text-sm md:text-lg">
+                        <p class="text-[#0052A5] font-bold mb-1 flex items-center justify-center md:justify-start gap-1.5 text-sm md:text-lg">
                             <i class="fas fa-building"></i>
                             <?php echo htmlspecialchars($profile["company_name"]); ?>
                         </p>
                     <?php endif; ?>
                     
                     <p class="text-slate-500 font-bold flex items-center justify-center md:justify-start gap-2 text-[10px] md:text-xs">
-                        <span class="uppercase tracking-widest text-emerald-600"><?php echo htmlspecialchars($profile["specialty"]); ?></span>
+                        <span class="uppercase tracking-widest text-[#0052A5]"><?php echo htmlspecialchars($profile["specialty"]); ?></span>
                         <span class="text-slate-300">•</span>
                         <span id="display-location" class="flex items-center gap-1"><i class="fas fa-location-dot text-slate-400"></i> <?php echo htmlspecialchars($profile["location"]); ?></span>
                     </p>
@@ -310,28 +310,28 @@ include "includes/header.php";
                         <div class="grid grid-cols-2 gap-4">
                             <div class="space-y-2">
                                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">First Name</label>
-                                <input type="text" name="first_name" value="<?php echo htmlspecialchars($full_profile["first_name"]); ?>" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                                <input type="text" name="first_name" value="<?php echo htmlspecialchars($full_profile["first_name"]); ?>" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                             </div>
                             <div class="space-y-2">
                                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Last Name</label>
-                                <input type="text" name="last_name" value="<?php echo htmlspecialchars($full_profile["last_name"]); ?>" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                                <input type="text" name="last_name" value="<?php echo htmlspecialchars($full_profile["last_name"]); ?>" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                             </div>
                         </div>
 
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Location</label>
-                            <input type="text" name="location" value="<?php echo htmlspecialchars($profile["location"]); ?>" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                            <input type="text" name="location" value="<?php echo htmlspecialchars($profile["location"]); ?>" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                         </div>
 
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Phone Number</label>
-                            <input type="text" name="phone" value="<?php echo htmlspecialchars($full_profile["phone"] ?? ""); ?>" placeholder="e.g. +254 712 345 678" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                            <input type="text" name="phone" value="<?php echo htmlspecialchars($full_profile["phone"] ?? ""); ?>" placeholder="e.g. +254 712 345 678" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                         </div>
 
                         <?php if ($role === "fundi"): ?>
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Category / Specialization</label>
-                            <select name="category_id" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all appearance-none cursor-pointer">
+                            <select name="category_id" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all appearance-none cursor-pointer">
                                 <option value="">Select a Category</option>
                                 <?php foreach ($all_categories as $cat): ?>
                                     <option value="<?php echo $cat['id']; ?>" <?php echo (isset($full_profile['category_id']) && $full_profile['category_id'] == $cat['id']) ? 'selected' : ''; ?>>
@@ -347,7 +347,7 @@ include "includes/header.php";
                         ?>
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">TVET Certification Level</label>
-                            <select name="tvet_level" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all appearance-none cursor-pointer">
+                            <select name="tvet_level" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all appearance-none cursor-pointer">
                                 <option value="None" <?php echo ($current_tvet === 'None') ? 'selected' : ''; ?>>Not Certified</option>
                                 <option value="Level 3" <?php echo ($current_tvet === 'Level 3') ? 'selected' : ''; ?>>Level 3 (Entry)</option>
                                 <option value="Level 4" <?php echo ($current_tvet === 'Level 4') ? 'selected' : ''; ?>>Level 4 (Artisan)</option>
@@ -357,19 +357,19 @@ include "includes/header.php";
                         </div>
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Skills (Comma-separated)</label>
-                            <input type="text" name="skills" value="<?php echo htmlspecialchars($profile["skills"]); ?>" placeholder="e.g. Plumbing, Leak Detection, Pipe Threading" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                            <input type="text" name="skills" value="<?php echo htmlspecialchars($profile["skills"]); ?>" placeholder="e.g. Plumbing, Leak Detection, Pipe Threading" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                         </div>
                         <?php endif; ?>
 
                         <?php if ($role === "fundi"): ?>
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Bio / Professional Summary</label>
-                            <textarea name="bio" rows="4" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all"><?php echo htmlspecialchars($profile["bio"]); ?></textarea>
+                            <textarea name="bio" rows="4" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none transition-all"><?php echo htmlspecialchars($profile["bio"]); ?></textarea>
                         </div>
                         <?php endif; ?>
 
                         <div class="pt-4 flex gap-4">
-                            <button type="submit" class="flex-1 py-4 bg-emerald-500 text-white rounded-2xl font-bold shadow-xl shadow-emerald-200 hover:scale-105 active:scale-95 transition-all">Save Changes</button>
+                            <button type="submit" class="flex-1 py-4 bg-blue-500 text-white rounded-2xl font-bold shadow-xl shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all">Save Changes</button>
                             <button type="button" onclick="closeEditProfile()" class="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl font-bold hover:bg-slate-200 transition-all">Cancel</button>
                         </div>
                     </form>
@@ -385,15 +385,15 @@ include "includes/header.php";
                 <section>
                     <div class="flex items-center justify-between mb-6 px-2">
                         <h3 class="text-2xl font-black text-slate-900"><?php echo $t["view_portfolio"] ?? "Gallery"; ?></h3>
-                        <button onclick="openAddPortfolio()" class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center hover:bg-emerald-500 hover:text-white transition-all shadow-lg active:scale-95">
+                        <button onclick="openAddPortfolio()" class="w-10 h-10 bg-blue-50 text-[#0052A5] rounded-2xl flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all shadow-lg active:scale-95">
                             <i class="fas fa-plus"></i>
                         </button>
                     </div>
 
                     <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
                         <?php if (empty($portfolio_items)): ?>
-                        <div onclick="openAddPortfolio()" class="aspect-square bg-slate-50 rounded-[2.5rem] border-4 border-dashed border-slate-100 flex flex-col items-center justify-center group cursor-pointer hover:bg-white hover:border-emerald-500/20 transition-all gap-4">
-                            <i class="fas fa-camera text-slate-200 group-hover:text-emerald-500 text-3xl"></i>
+                        <div onclick="openAddPortfolio()" class="aspect-square bg-slate-50 rounded-[2.5rem] border-4 border-dashed border-slate-100 flex flex-col items-center justify-center group cursor-pointer hover:bg-white hover:border-[#0052A5]/20 transition-all gap-4">
+                            <i class="fas fa-camera text-slate-200 group-hover:text-orange-500 text-3xl"></i>
                             <span class="text-[10px] font-black uppercase text-slate-400">Add Project</span>
                         </div>
                         <?php endif; ?>
@@ -405,7 +405,7 @@ include "includes/header.php";
                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent opacity-0 group-hover:opacity-100 transition-all flex flex-col justify-end p-6">
                                <span class="text-white font-black text-sm mb-1"><?php echo htmlspecialchars($item["title"]); ?></span>
                                <span class="text-white/60 text-[10px] uppercase tracking-widest"><?php echo date("M Y", strtotime($item["completion_date"])); ?></span>
-                               <div class="mt-2 flex items-center gap-1 text-emerald-400 text-[10px] font-black uppercase tracking-widest">
+                               <div class="mt-2 flex items-center gap-1 text-orange-400 text-[10px] font-black uppercase tracking-widest">
                                    <i class="fas fa-eye text-xs"></i> <span>View Details</span>
                                </div>
                            </div>
@@ -450,8 +450,8 @@ include "includes/header.php";
                 <section>
                     <div class="flex items-center justify-between mb-6 px-2">
                         <h3 class="text-2xl font-black text-slate-900">Client Reviews</h3>
-                        <div class="flex items-center gap-2 bg-emerald-50 px-4 py-2 rounded-2xl">
-                            <span class="text-emerald-700 font-black"><?php echo number_format($profile["rating"], 1); ?></span>
+                        <div class="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-2xl">
+                            <span class="text-[#0A2A5E] font-black"><?php echo number_format($profile["rating"], 1); ?></span>
                             <?php echo renderRating($profile["rating"]); ?>
                         </div>
                     </div>
@@ -637,7 +637,7 @@ include "includes/header.php";
                                             <span class="ml-1 text-[8px] px-2 py-0.5 bg-slate-200 text-slate-500 rounded-full uppercase">Verified Completion</span>
                                         <?php endif; ?>
                                     </h4>
-                                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-tighter">Starting at KSh <?php echo number_format($gig["price_amount"]); ?></p>
+                                    <p class="text-[10px] font-bold text-[#0052A5] uppercase tracking-tighter">Starting at KSh <?php echo number_format($gig["price_amount"]); ?></p>
                                 </div>
                             </div>
                             <div class="flex gap-2">
@@ -665,7 +665,7 @@ include "includes/header.php";
                         foreach ($skills_arr as $skill): 
                             if (!empty($skill)):
                         ?>
-                            <span class="bg-emerald-50 text-emerald-700 border border-emerald-100/60 px-3.5 py-2 rounded-xl text-xs font-bold"><?php echo htmlspecialchars($skill); ?></span>
+                            <span class="bg-blue-50 text-[#0A2A5E] border border-blue-100/60 px-3.5 py-2 rounded-xl text-xs font-bold"><?php echo htmlspecialchars($skill); ?></span>
                         <?php 
                             endif;
                         endforeach; 
@@ -693,7 +693,7 @@ include "includes/header.php";
                             <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm relative overflow-hidden group">
                                 <div class="absolute -right-4 -top-4 w-12 h-12 bg-slate-100 rounded-full group-hover:scale-150 transition-all"></div>
                                 <h4 class="font-black text-slate-900 text-sm mb-1"><?php echo htmlspecialchars($ref["name"]); ?></h4>
-                                <p class="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-1">
+                                <p class="text-[10px] font-black text-[#0052A5] uppercase tracking-widest mb-1">
                                     <?php echo htmlspecialchars($ref["organization"] ?: 'N/A'); ?> 
                                     <?php if ($ref["relationship"]): ?>
                                         • <?php echo htmlspecialchars($ref["relationship"]); ?>
@@ -704,7 +704,7 @@ include "includes/header.php";
                                     <?php echo htmlspecialchars($ref["contact_info"]); ?>
                                 </p>
                                 <div class="flex gap-2 relative z-10">
-                                    <button onclick="openEditItem('reference', <?php echo $ref['id']; ?>, <?php echo htmlspecialchars(json_encode(['name'=>$ref['name'],'organization'=>$ref['organization'],'relationship'=>$ref['relationship'],'contact_info'=>$ref['contact_info']])); ?>)" class="flex items-center gap-1.5 px-4 py-2 bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-xl text-xs font-bold transition-all active:scale-95">
+                                    <button onclick="openEditItem('reference', <?php echo $ref['id']; ?>, <?php echo htmlspecialchars(json_encode(['name'=>$ref['name'],'organization'=>$ref['organization'],'relationship'=>$ref['relationship'],'contact_info'=>$ref['contact_info']])); ?>)" class="flex items-center gap-1.5 px-4 py-2 bg-slate-50 hover:bg-blue-50 hover:text-[#0A2A5E] text-slate-600 rounded-xl text-xs font-bold transition-all active:scale-95">
                                         <i class="fas fa-pen"></i> <span>Edit</span>
                                     </button>
                                     <button onclick="deleteItem('reference', <?php echo $ref['id']; ?>)" class="flex items-center gap-1.5 px-4 py-2 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 text-slate-500 rounded-xl text-xs font-bold transition-all active:scale-95">
@@ -725,7 +725,7 @@ include "includes/header.php";
         <section class="mt-12 px-4 md:px-0">
             <div class="flex items-center justify-between mb-8 px-2">
                 <h3 class="text-2xl font-black text-slate-900">Your Active Jobs</h3>
-                <a href="index.php" class="bg-emerald-500 text-white px-6 py-3 rounded-2xl font-bold hover:scale-105 transition-all shadow-lg shadow-emerald-200">
+                <a href="index.php" class="bg-blue-500 text-white px-6 py-3 rounded-2xl font-bold hover:scale-105 transition-all shadow-lg shadow-orange-500/20">
                     <i class="fas fa-plus mr-2"></i>Post New Job
                 </a>
             </div>
@@ -742,19 +742,19 @@ include "includes/header.php";
                     <?php foreach ($active_jobs as $job): ?>
                     <div class="bg-white p-8 rounded-[3rem] border border-slate-50 shadow-xl shadow-slate-200/40 relative overflow-hidden group">
                         <div class="flex items-center gap-4 mb-6">
-                            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
+                            <div class="w-12 h-12 bg-blue-50 text-[#0052A5] rounded-2xl flex items-center justify-center">
                                 <i class="fas fa-hammer"></i>
                             </div>
                             <div>
-                                <h4 class="font-black text-slate-900 group-hover:text-emerald-600 transition-colors"><?php echo htmlspecialchars($job['title']); ?></h4>
-                                <span class="bg-emerald-100 text-emerald-700 text-[8px] font-black px-2 py-0.5 rounded-full uppercase"><?php echo $job['status']; ?></span>
+                                <h4 class="font-black text-slate-900 group-hover:text-[#0052A5] transition-colors"><?php echo htmlspecialchars($job['title']); ?></h4>
+                                <span class="bg-orange-50 text-[#0A2A5E] text-[8px] font-black px-2 py-0.5 rounded-full uppercase"><?php echo $job['status']; ?></span>
                             </div>
                         </div>
 
                         <div class="space-y-3 mb-8">
                             <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
                                 <i class="fas fa-user-circle w-4"></i>
-                                <span>Expert: <?php echo $job['fundi_name'] ? htmlspecialchars($job['fundi_name']) : '<span class="text-emerald-500">Awaiting Bids</span>'; ?></span>
+                                <span>Expert: <?php echo $job['fundi_name'] ? htmlspecialchars($job['fundi_name']) : '<span class="text-orange-500">Awaiting Bids</span>'; ?></span>
                             </div>
                             <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
                                 <i class="fas fa-calendar-alt w-4"></i>
@@ -764,7 +764,7 @@ include "includes/header.php";
 
                         <div class="pt-6 border-t border-slate-50 flex gap-2">
                             <?php if ($job['status'] === 'in_progress' || ($job['status'] === 'open' && $job['assigned_fundi_id'])): ?>
-                                <button onclick="openReviewModal(<?php echo $job['id']; ?>, '<?php echo addslashes($job['title']); ?>')" class="flex-1 py-3 bg-slate-900 text-white rounded-2xl font-bold text-xs hover:bg-emerald-600 transition-all shadow-lg">
+                                <button onclick="openReviewModal(<?php echo $job['id']; ?>, '<?php echo addslashes($job['title']); ?>')" class="flex-1 py-3 bg-slate-900 text-white rounded-2xl font-bold text-xs hover:bg-orange-600 transition-all shadow-lg">
                                     Mark Complete
                                 </button>
                             <?php endif; ?>
@@ -784,7 +784,7 @@ include "includes/header.php";
             <div class="relative w-full min-h-screen flex items-center justify-center p-4">
                 <div class="bg-white w-full max-w-md rounded-[3rem] shadow-2xl p-10 animate-in zoom-in duration-300">
                     <h3 class="text-2xl font-black text-slate-900 mb-2">Rate Your Expert</h3>
-                    <p id="review-job-title" class="text-sm font-bold text-emerald-500 mb-8 uppercase tracking-widest"></p>
+                    <p id="review-job-title" class="text-sm font-bold text-orange-500 mb-8 uppercase tracking-widest"></p>
                     
                     <form id="review-form" class="space-y-6">
                         <input type="hidden" name="job_id" id="review-job-id">
@@ -803,11 +803,11 @@ include "includes/header.php";
 
                         <div class="space-y-2">
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Comment</label>
-                            <textarea name="comment" rows="4" placeholder="How was the service? (Optional)" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-[2rem] p-6 text-sm font-bold outline-none transition-all"></textarea>
+                            <textarea name="comment" rows="4" placeholder="How was the service? (Optional)" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-[2rem] p-6 text-sm font-bold outline-none transition-all"></textarea>
                         </div>
 
                         <div class="flex gap-4">
-                            <button type="submit" class="flex-1 py-4 bg-emerald-500 text-white rounded-2xl font-bold shadow-xl shadow-emerald-200 hover:scale-105 active:scale-95 transition-all">Submit Review</button>
+                            <button type="submit" class="flex-1 py-4 bg-blue-500 text-white rounded-2xl font-bold shadow-xl shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all">Submit Review</button>
                         </div>
                     </form>
                 </div>
@@ -836,7 +836,7 @@ include "includes/header.php";
                         <label class="w-full h-48 bg-slate-100 rounded-[2rem] flex flex-col items-center justify-center border-4 border-dashed border-slate-200 cursor-pointer overflow-hidden group">
                            <input type="file" name="image" class="hidden" accept="image/*" onchange="previewProjectImage(this)">
                            <div id="project-preview" class="w-full h-full flex flex-col items-center justify-center text-slate-300">
-                               <i class="fas fa-cloud-upload-alt text-4xl mb-2 group-hover:text-emerald-500 transition-colors"></i>
+                               <i class="fas fa-cloud-upload-alt text-4xl mb-2 group-hover:text-orange-500 transition-colors"></i>
                                <span class="text-xs font-bold uppercase tracking-widest">Select Photo</span>
                            </div>
                         </label>
@@ -844,7 +844,7 @@ include "includes/header.php";
 
                     <div class="space-y-2">
                         <label id="label-title" class="block text-[10px] font-black uppercase text-slate-400 ml-2">Title</label>
-                        <input type="text" name="title" id="input-title" required class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                        <input type="text" name="title" id="input-title" required class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
                     </div>
 
                     <div id="dynamic-fields" class="space-y-6">
@@ -866,7 +866,7 @@ include "includes/header.php";
 
                 <!-- Header -->
                 <div class="flex items-center justify-between px-8 pt-8 pb-4">
-                    <div id="pd-mode-label" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-600">
+                    <div id="pd-mode-label" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#0052A5]">
                         <i class="fas fa-image"></i> <span>Project Details</span>
                     </div>
                     <button onclick="closeProjectDetail()" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-500 transition-all">
@@ -892,7 +892,7 @@ include "includes/header.php";
 
                     <!-- Action Buttons -->
                     <div class="flex gap-3 flex-wrap">
-                        <button onclick="switchToEditMode()" class="flex-1 flex items-center justify-center gap-2 py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm hover:bg-emerald-600 transition-all shadow-lg active:scale-95">
+                        <button onclick="switchToEditMode()" class="flex-1 flex items-center justify-center gap-2 py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm hover:bg-orange-600 transition-all shadow-lg active:scale-95">
                             <i class="fas fa-pen-to-square"></i>
                             <span>Edit Project</span>
                         </button>
@@ -914,10 +914,10 @@ include "includes/header.php";
                             <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">
                                 <i class="fas fa-camera mr-1"></i> Change Image (optional)
                             </label>
-                            <label class="w-full h-40 rounded-[2rem] bg-slate-50 border-2 border-dashed border-slate-200 flex flex-col items-center justify-center cursor-pointer overflow-hidden group hover:border-emerald-500/30 transition-all">
+                            <label class="w-full h-40 rounded-[2rem] bg-slate-50 border-2 border-dashed border-slate-200 flex flex-col items-center justify-center cursor-pointer overflow-hidden group hover:border-[#0052A5]/30 transition-all">
                                 <input type="file" name="image" class="hidden" accept="image/*" onchange="previewEditImage(this)">
                                 <div id="pd-edit-preview" class="w-full h-full flex flex-col items-center justify-center text-slate-300">
-                                    <i class="fas fa-cloud-upload-alt text-3xl mb-2 group-hover:text-emerald-500 transition-colors"></i>
+                                    <i class="fas fa-cloud-upload-alt text-3xl mb-2 group-hover:text-orange-500 transition-colors"></i>
                                     <span class="text-[10px] font-bold uppercase tracking-widest">Upload New Photo</span>
                                 </div>
                             </label>
@@ -928,7 +928,7 @@ include "includes/header.php";
                                 <i class="fas fa-heading mr-1"></i> Project Title
                             </label>
                             <input type="text" name="title" id="pd-edit-title" required
-                                   class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                                   class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                         </div>
 
                         <div class="space-y-2">
@@ -936,7 +936,7 @@ include "includes/header.php";
                                 <i class="fas fa-align-left mr-1"></i> Description
                             </label>
                             <textarea name="description" id="pd-edit-description" rows="3"
-                                      class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all resize-none"></textarea>
+                                      class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all resize-none"></textarea>
                         </div>
 
                         <div class="space-y-2">
@@ -944,11 +944,11 @@ include "includes/header.php";
                                 <i class="fas fa-calendar mr-1"></i> Completion Date
                             </label>
                             <input type="date" name="completion_date" id="pd-edit-date"
-                                   class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
+                                   class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all">
                         </div>
 
                         <div class="flex gap-3 pt-2">
-                            <button type="submit" class="flex-1 flex items-center justify-center gap-2 py-4 bg-emerald-500 text-white rounded-2xl font-bold text-sm hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-100 active:scale-95">
+                            <button type="submit" class="flex-1 flex items-center justify-center gap-2 py-4 bg-blue-500 text-white rounded-2xl font-bold text-sm hover:bg-orange-600 transition-all shadow-lg shadow-blue-900/10 active:scale-95">
                                 <i class="fas fa-floppy-disk"></i>
                                 <span>Save Changes</span>
                             </button>
@@ -971,7 +971,7 @@ include "includes/header.php";
         <div class="relative w-full min-h-screen flex items-center justify-center p-4 py-10">
             <div class="bg-white w-full max-w-lg rounded-[3rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
                 <div class="flex items-center justify-between px-8 pt-8 pb-4">
-                    <div id="ei-mode-label" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-600">
+                    <div id="ei-mode-label" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#0052A5]">
                         <i class="fas fa-pen-to-square"></i> <span id="ei-title-label">Edit Item</span>
                     </div>
                     <button onclick="closeEditItem()" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-500 transition-all">
@@ -984,7 +984,7 @@ include "includes/header.php";
                         <input type="hidden" id="ei-action" name="action">
                         <div id="ei-fields" class="space-y-4"></div>
                         <div class="flex gap-3 pt-2">
-                            <button type="submit" class="flex-1 flex items-center justify-center gap-2 py-4 bg-emerald-500 text-white rounded-2xl font-bold text-sm hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-100 active:scale-95">
+                            <button type="submit" class="flex-1 flex items-center justify-center gap-2 py-4 bg-blue-500 text-white rounded-2xl font-bold text-sm hover:bg-orange-600 transition-all shadow-lg shadow-blue-900/10 active:scale-95">
                                 <i class="fas fa-floppy-disk"></i> <span>Save Changes</span>
                             </button>
                             <button type="button" onclick="closeEditItem()" class="flex items-center justify-center gap-2 px-6 py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-sm hover:bg-slate-200 transition-all active:scale-95">
@@ -1022,7 +1022,7 @@ function openAddAchievement() { openPortfolioModal('add_achievement', 'Add Achie
 // Universal Edit / Delete for all item types
 // =============================================
 
-const EI_FIELD_CSS = 'w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all';
+const EI_FIELD_CSS = 'w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/30 rounded-2xl p-4 text-sm font-bold outline-none transition-all';
 const EI_LABEL_CSS = 'block text-[10px] font-black uppercase text-slate-400 ml-2 mb-1';
 
 function eiField(icon, label, inputHtml) {
@@ -1311,7 +1311,7 @@ function uploadAvatar(input) {
         // Feedback
         const container = input.closest('.group').querySelector('div');
         const originalContent = container.innerHTML;
-        container.innerHTML = '<i class="fas fa-circle-notch fa-spin text-emerald-500"></i>';
+        container.innerHTML = '<i class="fas fa-circle-notch fa-spin text-orange-500"></i>';
 
         fetch('ajax/update_profile.php?t=' + Date.now(), {
             method: 'POST',
@@ -1382,11 +1382,11 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Description</label>
-                <textarea name="description" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
+                <textarea name="description" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Completion Date</label>
-                <input type="date" name="completion_date" required class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="date" name="completion_date" required class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
         `;
     } else if (action === 'add_experience') {
@@ -1394,21 +1394,21 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Company / Workshop Name</label>
-                <input type="text" name="company" required class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="text" name="company" required class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="space-y-2">
                     <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Start Date</label>
-                    <input type="date" name="start_date" required class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                    <input type="date" name="start_date" required class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
                 </div>
                 <div class="space-y-2">
                     <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">End Date (Optional)</label>
-                    <input type="date" name="end_date" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                    <input type="date" name="end_date" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
                 </div>
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Description of Work</label>
-                <textarea name="description" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
+                <textarea name="description" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
             </div>
         `;
     } else if (action === 'add_cert') {
@@ -1416,11 +1416,11 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Issuing Institution</label>
-                <input type="text" name="institution" required class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="text" name="institution" required class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Issue Date</label>
-                <input type="date" name="issue_date" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="date" name="issue_date" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
         `;
     } else if (action === 'add_gig') {
@@ -1429,11 +1429,11 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Starting Price (KSh)</label>
-                <input type="number" name="price" required placeholder="1500" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="number" name="price" required placeholder="1500" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Quick Description</label>
-                <textarea name="description" placeholder="Short summary of what you offer..." class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
+                <textarea name="description" placeholder="Short summary of what you offer..." class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
             </div>
         `;
     } else if (action === 'add_education') {
@@ -1441,21 +1441,21 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Degree / Certificate / Course</label>
-                <input type="text" name="credential" required placeholder="e.g. Grade III Plumber Certificate" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="text" name="credential" required placeholder="e.g. Grade III Plumber Certificate" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="space-y-2">
                     <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Start Date</label>
-                    <input type="date" name="start_date" required class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                    <input type="date" name="start_date" required class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
                 </div>
                 <div class="space-y-2">
                     <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">End Date (Optional)</label>
-                    <input type="date" name="end_date" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                    <input type="date" name="end_date" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
                 </div>
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Description / Achievements</label>
-                <textarea name="description" placeholder="Any details..." class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
+                <textarea name="description" placeholder="Any details..." class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
             </div>
         `;
     } else if (action === 'add_reference') {
@@ -1463,15 +1463,15 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Organization / Company</label>
-                <input type="text" name="organization" placeholder="e.g. Kenya Power" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="text" name="organization" placeholder="e.g. Kenya Power" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Relationship</label>
-                <input type="text" name="relationship" placeholder="e.g. Former Supervisor" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="text" name="relationship" placeholder="e.g. Former Supervisor" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Contact Details (Phone / Email)</label>
-                <input type="text" name="contact_info" required placeholder="e.g. +254 712345678 or ref@mail.com" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="text" name="contact_info" required placeholder="e.g. +254 712345678 or ref@mail.com" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
         `;
     } else if (action === 'add_achievement') {
@@ -1479,11 +1479,11 @@ function openPortfolioModal(action, title) {
         fields.innerHTML = `
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Date Awarded / Achieved</label>
-                <input type="date" name="date_awarded" class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none">
+                <input type="date" name="date_awarded" class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none">
             </div>
             <div class="space-y-2">
                 <label class="block text-[10px] font-black uppercase text-slate-400 ml-2">Description</label>
-                <textarea name="description" placeholder="Briefly describe what was accomplished..." class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
+                <textarea name="description" placeholder="Briefly describe what was accomplished..." class="w-full bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl p-4 text-sm font-bold outline-none"></textarea>
             </div>
         `;
     }

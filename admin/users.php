@@ -21,7 +21,7 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll()
         <div>
             <h2 class="text-3xl font-black text-slate-900 tracking-tight">Identity Suite</h2>
             <p class="text-slate-500 font-semibold flex items-center gap-2">
-                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
                 Managing <?php echo count($users); ?> Hub Members
             </p>
         </div>
@@ -83,7 +83,7 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll()
                         <?php 
                         $role_styles = [
                             'admin' => 'bg-rose-50 text-rose-600 border-rose-100',
-                            'fundi' => 'bg-emerald-50 text-emerald-600 border-emerald-100',
+                            'fundi' => 'bg-blue-50 text-[#0052A5] border-blue-100',
                             'hirer' => 'bg-blue-50 text-blue-600 border-blue-100',
                             'contractor' => 'bg-amber-50 text-amber-600 border-amber-100'
                         ];
@@ -161,10 +161,10 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll()
             </div>
 
             <div class="mb-8">
-                <div class="flex items-center gap-4 bg-slate-50 p-6 rounded-[2rem] border-2 border-transparent transition-all hover:border-emerald-500/20 group cursor-pointer" onclick="document.getElementById('isVerified').click()">
+                <div class="flex items-center gap-4 bg-slate-50 p-6 rounded-[2rem] border-2 border-transparent transition-all hover:border-[#0052A5]/20 group cursor-pointer" onclick="document.getElementById('isVerified').click()">
                     <div class="relative">
                         <input type="checkbox" name="is_verified" id="isVerified" class="peer hidden" value="1">
-                        <div class="w-12 h-6 bg-slate-200 rounded-full transition-colors peer-checked:bg-emerald-500 relative">
+                        <div class="w-12 h-6 bg-slate-200 rounded-full transition-colors peer-checked:bg-blue-500 relative">
                             <div class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-all peer-checked:left-7"></div>
                         </div>
                     </div>
@@ -172,7 +172,7 @@ $users = $pdo->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll()
                         <p class="text-[11px] font-black uppercase text-slate-400">Trust status</p>
                         <p class="text-sm font-black text-slate-900">Verified Professional</p>
                     </div>
-                    <i class="fas fa-certificate text-emerald-500 ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    <i class="fas fa-certificate text-orange-500 ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
                 </div>
             </div>
 

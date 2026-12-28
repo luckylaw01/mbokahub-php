@@ -19,55 +19,61 @@ include 'includes/header.php';
 
 <main class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12">
     <!-- Search Header & Input -->
-    <div class="max-w-3xl mx-auto text-center mb-4 md:mb-10">
-        <h2 class="text-xl md:text-4xl font-black text-slate-900 mb-2 md:mb-4 tracking-tight">Search <span class="text-emerald-500">MbokaHub</span></h2>
-        <p class="text-slate-500 font-semibold mb-4 md:mb-8 text-xs md:text-base">Find open jobs, project requests, and TVET certified experts instantly.</p>
+    <div class="max-w-3xl mx-auto text-center mb-6 md:mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200/70 text-[10px] font-extrabold uppercase tracking-wider mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            Live Discovery
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0A2A5E] mb-2 md:mb-3 tracking-tight">
+            Search <span class="bg-gradient-to-r from-[#0052A5] to-[#F97316] bg-clip-text text-transparent">MbokaHub</span>
+        </h2>
+        <p class="text-slate-500 font-medium mb-5 md:mb-7 text-xs sm:text-sm md:text-base">Find open jobs, project requests, and TVET-certified experts instantly.</p>
         
-        <div class="relative max-w-2xl mx-auto shadow-xl md:shadow-2xl shadow-slate-100 rounded-2xl md:rounded-3xl overflow-hidden border-2 border-slate-100 bg-white focus-within:border-emerald-500/20 transition-all p-1.5 md:p-2 flex items-center">
-            <div class="w-8 h-8 md:w-12 md:h-12 rounded-xl md:rounded-2xl flex items-center justify-center text-slate-400 text-sm md:text-lg">
+        <div class="relative max-w-2xl mx-auto shadow-xl shadow-blue-900/5 rounded-2xl border-2 border-slate-200/80 bg-white focus-within:border-[#0052A5]/40 transition-all p-1.5 flex items-center gap-2">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-[#0052A5] text-base shrink-0">
                 <i class="fas fa-search"></i>
             </div>
-            <input type="text" id="live-search-input" autofocus placeholder="Search jobs or artisans..." 
-                   class="flex-1 bg-transparent px-2 py-2 md:py-4 text-[11px] md:text-sm font-bold text-slate-800 placeholder:text-slate-400 outline-none w-full">
-            <button onclick="performSearch()" class="px-4 py-2.5 md:px-6 md:py-4 bg-slate-900 text-white rounded-xl md:rounded-2xl font-bold text-[9px] md:text-xs uppercase tracking-widest hover:bg-emerald-600 transition-all">
-                Search
-            </button>
+            <input type="text" id="live-search-input" autofocus placeholder="Search jobs, skills, or artisans..." 
+                   class="flex-1 bg-transparent px-1 py-2.5 text-sm font-semibold text-slate-800 placeholder:text-slate-400 outline-none w-full">
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 pr-3 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> Live
+            </span>
         </div>
     </div>
 
     <!-- Search Controls / Tabs -->
-    <div class="flex justify-center mb-8 border-b border-slate-100 pb-4">
-        <div class="bg-slate-200/50 p-1 rounded-2xl flex items-center gap-1">
-            <button onclick="setSearchType('all')" id="tab-all" class="px-5 py-2.5 bg-white text-emerald-600 shadow-sm font-black text-xs uppercase tracking-wider rounded-xl transition-all">
+    <div class="flex justify-center mb-8 border-b border-slate-200/70 pb-4">
+        <div class="bg-white p-1.5 rounded-2xl flex items-center gap-1 border border-slate-200/80 shadow-sm">
+            <button onclick="setSearchType('all')" id="tab-all" class="px-4 sm:px-5 py-2 bg-[#0A2A5E] text-white shadow-sm font-bold text-xs uppercase tracking-wider rounded-xl transition-all">
                 All Matches
             </button>
-            <button onclick="setSearchType('jobs')" id="tab-jobs" class="px-5 py-2.5 text-slate-500 hover:text-slate-900 font-bold text-xs uppercase tracking-wider rounded-xl transition-all">
+            <button onclick="setSearchType('jobs')" id="tab-jobs" class="px-4 sm:px-5 py-2 text-slate-500 hover:text-[#0A2A5E] font-bold text-xs uppercase tracking-wider rounded-xl transition-all">
                 Open Jobs
             </button>
-            <button onclick="setSearchType('artisans')" id="tab-artisans" class="px-5 py-2.5 text-slate-500 hover:text-slate-900 font-bold text-xs uppercase tracking-wider rounded-xl transition-all">
+            <button onclick="setSearchType('artisans')" id="tab-artisans" class="px-4 sm:px-5 py-2 text-slate-500 hover:text-[#0A2A5E] font-bold text-xs uppercase tracking-wider rounded-xl transition-all">
                 Artisans
             </button>
         </div>
     </div>
 
     <!-- Results Area -->
-    <div id="search-initial-state" class="text-center py-10 md:py-20 bg-white rounded-2xl md:rounded-[2.5rem] border border-slate-100 shadow-sm max-w-4xl mx-auto animate-in fade-in duration-300 mb-20">
-        <div class="w-12 h-12 md:w-20 md:h-20 bg-slate-50 text-slate-300 rounded-2xl md:rounded-3xl flex items-center justify-center mx-auto mb-4 md:mb-6 text-xl md:text-3xl">
+    <div id="search-initial-state" class="text-center py-12 md:py-16 bg-white rounded-3xl border border-slate-100 shadow-sm max-w-3xl mx-auto mb-16">
+        <div class="w-16 h-16 bg-blue-50 text-[#0052A5] rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
             <i class="fas fa-search-plus"></i>
         </div>
-        <h3 class="text-base md:text-xl font-black text-slate-900 mb-2">Type to Search</h3>
-        <p class="text-slate-400 font-bold text-[9px] md:text-xs max-w-sm mx-auto leading-relaxed uppercase tracking-wider px-4">Start typing to search matching jobs, skills, locations, and experts in real-time.</p>
+        <h3 class="text-lg md:text-xl font-extrabold text-[#0A2A5E] mb-2">Type to Search</h3>
+        <p class="text-slate-500 font-medium text-xs md:text-sm max-w-sm mx-auto leading-relaxed px-4">Start typing to search matching jobs, skills, locations, and verified experts in real-time.</p>
     </div>
 
-    <div id="search-results-container" class="hidden animate-in fade-in duration-500">
+    <div id="search-results-container" class="hidden">
         <!-- Dual Column Grid when showing all, single column when filtered -->
         <div id="results-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             
             <!-- Jobs Column -->
-            <div id="jobs-column" class="space-y-6">
-                <h3 class="text-xl font-black text-slate-900 flex items-center gap-2 px-2">
-                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs shadow-sm"><i class="fas fa-briefcase"></i></span>
-                    Jobs & Requests (<span id="jobs-count">0</span>)
+            <div id="jobs-column" class="space-y-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#0A2A5E] flex items-center gap-2.5 px-1">
+                    <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xs shadow-sm"><i class="fas fa-briefcase"></i></span>
+                    Jobs &amp; Requests (<span id="jobs-count">0</span>)
                 </h3>
                 <div id="jobs-results-list" class="space-y-4">
                     <!-- Dynamic content -->
@@ -75,10 +81,10 @@ include 'includes/header.php';
             </div>
 
             <!-- Artisans Column -->
-            <div id="artisans-column" class="space-y-6">
-                <h3 class="text-xl font-black text-slate-900 flex items-center gap-2 px-2">
-                    <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xs shadow-sm"><i class="fas fa-user-tie"></i></span>
-                    Experts & Fundis (<span id="artisans-count">0</span>)
+            <div id="artisans-column" class="space-y-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#0A2A5E] flex items-center gap-2.5 px-1">
+                    <span class="w-8 h-8 rounded-xl bg-blue-50 text-[#0052A5] flex items-center justify-center text-xs shadow-sm"><i class="fas fa-user-tie"></i></span>
+                    Experts &amp; Fundis (<span id="artisans-count">0</span>)
                 </h3>
                 <div id="artisans-results-list" class="space-y-4">
                     <!-- Dynamic content -->
@@ -130,9 +136,9 @@ function setSearchType(type) {
     tabs.forEach(t => {
         const btn = document.getElementById('tab-' + t);
         if (t === type) {
-            btn.className = "px-5 py-2.5 bg-white text-emerald-600 shadow-sm font-black text-xs uppercase tracking-wider rounded-xl transition-all";
+            btn.className = "px-4 sm:px-5 py-2 bg-[#0A2A5E] text-white shadow-sm font-bold text-xs uppercase tracking-wider rounded-xl transition-all";
         } else {
-            btn.className = "px-5 py-2.5 text-slate-500 hover:text-slate-900 font-bold text-xs uppercase tracking-wider rounded-xl transition-all";
+            btn.className = "px-4 sm:px-5 py-2 text-slate-500 hover:text-[#0A2A5E] font-bold text-xs uppercase tracking-wider rounded-xl transition-all";
         }
     });
 
@@ -192,18 +198,18 @@ function renderResults(data) {
                 : '<span class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded-lg text-[9px] font-black uppercase tracking-wider">Standard</span>';
             
             jobsList.innerHTML += `
-                <a href="get_job_details.php?id=${job.id}" class="block bg-white rounded-2xl md:rounded-[2rem] border border-slate-100 p-4 md:p-6 hover:shadow-xl transition-all shadow-sm">
-                    <div class="flex items-center justify-between mb-2 md:mb-3">
-                        <span class="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-emerald-600">${job.cat_name || 'General'}</span>
+                <a href="get_job_details.php?id=${job.id}" class="block bg-white rounded-2xl border border-slate-100 p-4 sm:p-5 hover:border-orange-300 hover:shadow-lg transition-all shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0052A5]">${job.cat_name || 'General'}</span>
                         <div class="flex gap-2">${urgencyBadge}</div>
                     </div>
-                    <h4 class="font-black text-slate-900 mb-1 md:mb-2 text-[11px] md:text-base leading-snug">${job.title}</h4>
-                    <p class="text-[9px] md:text-xs text-slate-500 font-medium mb-3 md:mb-4 line-clamp-2">${job.description}</p>
-                    <div class="flex items-center justify-between pt-2 md:pt-3 border-t border-slate-50">
-                        <span class="text-[8px] md:text-[10px] font-bold text-slate-400 flex items-center gap-1.5">
-                            <i class="fas fa-location-dot"></i> ${job.location || 'Remote/TBD'}
+                    <h4 class="font-bold text-[#0A2A5E] mb-1.5 text-sm sm:text-base leading-snug">${job.title}</h4>
+                    <p class="text-xs text-slate-500 font-medium mb-3 line-clamp-2">${job.description}</p>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+                            <i class="fas fa-location-dot text-orange-500"></i> ${job.location || 'Remote/TBD'}
                         </span>
-                        <span class="text-[10px] md:text-xs font-black text-slate-900 bg-slate-50 px-2 md:px-3 py-1 rounded-lg md:rounded-xl">Ksh ${Number(job.budget_range).toLocaleString()}</span>
+                        <span class="text-xs font-extrabold text-[#0A2A5E] bg-blue-50 px-3 py-1 rounded-lg">Ksh ${Number(job.budget_range).toLocaleString()}</span>
                     </div>
                 </a>
             `;
@@ -237,25 +243,25 @@ function renderResults(data) {
             }
 
             artisansList.innerHTML += `
-                <a href="fundi/portfolio/index.php?id=${art.id}" class="block bg-white rounded-2xl md:rounded-[2rem] border border-slate-100 p-4 md:p-6 hover:shadow-xl transition-all shadow-sm">
-                    <div class="flex items-start gap-2 md:gap-4">
-                        <div class="w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-2xl bg-slate-100 overflow-hidden shrink-0 shadow-sm border border-slate-50">
-                            <img src="${avatar}" class="w-full h-full object-cover">
+                <a href="fundi/portfolio/index.php?id=${art.id}" class="block bg-white rounded-2xl border border-slate-100 p-4 sm:p-5 hover:border-blue-300 hover:shadow-lg transition-all shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 overflow-hidden shrink-0 shadow-sm border border-slate-100">
+                            <img src="${avatar}" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(art.first_name + ' ' + art.last_name)}&background=0A2A5E&color=fff'" class="w-full h-full object-cover">
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between mb-0.5 md:mb-1">
-                                <h4 class="font-black text-slate-900 text-[11px] md:text-sm truncate">${art.first_name} ${art.last_name}</h4>
-                                <div class="flex items-center gap-0.5 text-amber-400 text-[9px] md:text-[10px] shrink-0 font-bold">
+                            <div class="flex items-center justify-between mb-0.5">
+                                <h4 class="font-bold text-[#0A2A5E] text-sm sm:text-base truncate">${art.first_name} ${art.last_name}</h4>
+                                <div class="flex items-center gap-1 text-amber-500 text-xs shrink-0 font-bold">
                                     <i class="fas fa-star"></i> ${Number(art.rating).toFixed(1)}
                                 </div>
                             </div>
-                            <p class="text-[8px] md:text-[9px] font-black text-indigo-600 uppercase tracking-widest mb-1 md:mb-2">${art.specialty || 'Expert'}</p>
-                            <p class="text-[9px] md:text-xs text-slate-400 line-clamp-2 mb-2 md:mb-3 leading-relaxed">${art.bio || ''}</p>
+                            <p class="text-[11px] font-extrabold text-orange-600 uppercase tracking-wider mb-1.5">${art.specialty || 'Expert'}</p>
+                            <p class="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">${art.bio || ''}</p>
                             
-                            <div class="flex items-center justify-between pt-2 md:pt-3 border-t border-slate-50">
-                                <div class="flex gap-1 min-w-0 mr-2">${skillsPills}</div>
-                                <span class="text-[8px] md:text-[9px] font-bold text-slate-400 shrink-0 uppercase tracking-tighter">
-                                    <i class="fas fa-location-dot"></i> ${art.location || 'Kenya'}
+                            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                                <div class="flex gap-1.5 min-w-0 mr-2">${skillsPills}</div>
+                                <span class="text-xs font-semibold text-slate-500 shrink-0">
+                                    <i class="fas fa-location-dot text-orange-500 mr-1"></i>${art.location || 'Kenya'}
                                 </span>
                             </div>
                         </div>

@@ -63,7 +63,7 @@ try {
         </div>
     </div>
     <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm relative overflow-hidden group">
-        <div class="relative text-emerald-600">
+        <div class="relative text-[#0052A5]">
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Fulfillment Rate</p>
             <h3 class="text-4xl font-black mb-2 tracking-tight">94.2%</h3>
             <div class="text-xs font-bold text-slate-400">Targeting 98% (KPI)</div>
@@ -124,7 +124,7 @@ try {
                     <td class="px-8 py-6">
                         <?php 
                         $statusClass = [
-                            'open' => 'bg-emerald-50 text-emerald-600',
+                            'open' => 'bg-blue-50 text-[#0052A5]',
                             'closed' => 'bg-slate-100 text-slate-500',
                             'in_progress' => 'bg-blue-50 text-blue-600'
                         ][$job['status']] ?? 'bg-slate-100 text-slate-500';

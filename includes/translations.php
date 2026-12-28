@@ -1,7 +1,7 @@
 <?php
 $lang = [
     'en' => [
-        'hero_title' => 'Find Your Expert <span class="text-emerald-500 underline decoration-blue-500/30">Fundi</span>',
+        'hero_title' => 'Find Your Expert <span class="bg-gradient-to-r from-[#0052A5] via-[#0284c7] to-[#F97316] bg-clip-text text-transparent">Fundi</span>',
         'search_placeholder' => 'What service do you need?',
         'search_btn' => 'Search',
         'btn_hire' => 'I want to Hire',
@@ -23,7 +23,7 @@ $lang = [
         'company_name' => 'Company Name',
     ],
     'sw' => [
-        'hero_title' => 'Pata <span class="text-emerald-500 underline decoration-blue-500/30">Fundi</span> Bingwa',
+        'hero_title' => 'Pata <span class="bg-gradient-to-r from-[#0052A5] via-[#0284c7] to-[#F97316] bg-clip-text text-transparent">Fundi</span> Bingwa',
         'search_placeholder' => 'Unahitaji huduma gani?',
         'search_btn' => 'Tafuta',
         'btn_hire' => 'Nataka Kukodisha',

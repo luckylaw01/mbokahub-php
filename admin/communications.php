@@ -87,10 +87,10 @@ include 'includes/header.php';
                 <div>
                     <div class="flex justify-between text-xs font-black mb-2 uppercase tracking-widest">
                         <span>Email Delivery</span>
-                        <span class="text-emerald-500">99.8%</span>
+                        <span class="text-orange-500">99.8%</span>
                     </div>
                     <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-emerald-500" style="width: 99.8%"></div>
+                        <div class="h-full bg-blue-500" style="width: 99.8%"></div>
                     </div>
                 </div>
 

@@ -1,10 +1,11 @@
 <?php
 /**
  * Publicly Sharable Portfolio Page for Fundis
- * URL structure: mbokahub/fundi/portfolio/?id=1
+ * URL structure: mbokahub-php/fundi/portfolio/index.php?id=1
  */
 require_once "../../includes/db_connect.php";
 require_once "../../includes/translations.php";
+require_once "../../includes/rating_helper.php";
 session_start();
 
 // 1. Identification
@@ -16,10 +17,10 @@ $view_user_id = (int)$_GET['id'];
 // 2. Fetch Comprehensive Profile Data
 try {
     $stmt = $pdo->prepare("
-        SELECT u.first_name, u.last_name, u.created_at as user_created,
-               f.*, c.name_en as cat_name, c.icon_class
-        FROM users u 
-        JOIN fundi_profiles f ON u.id = f.user_id 
+        SELECT u.first_name, u.last_name, u.created_at AS user_created,
+               f.*, c.name_en AS cat_name, c.icon_class
+        FROM users u
+        JOIN fundi_profiles f ON u.id = f.user_id
         LEFT JOIN categories c ON f.category_id = c.id
         WHERE u.id = ? AND u.role = 'fundi'
     ");
@@ -49,320 +50,576 @@ try {
     $stmt = $pdo->prepare("SELECT * FROM gigs WHERE user_id = ? ORDER BY is_active DESC, created_at DESC");
     $stmt->execute([$view_user_id]);
     $gigs = $stmt->fetchAll();
-
 } catch (PDOException $e) {
     die("System error: " . $e->getMessage());
 }
 
-$full_name = $fundi['first_name'] . ' ' . $fundi['last_name'];
-$profile_pic = $fundi['avatar_url'] ? "../../" . $fundi['avatar_url'] : null;
+$full_name = trim($fundi['first_name'] . ' ' . $fundi['last_name']);
+$initials = strtoupper(substr($fundi['first_name'], 0, 1) . substr($fundi['last_name'], 0, 1));
+$raw_avatar = trim($fundi['avatar_url'] ?? '');
+$profile_pic = $raw_avatar !== '' ? "../../" . ltrim($raw_avatar, '/') : '';
+$location = $fundi['location'] ?: 'Kenya';
+$category_name = $fundi['cat_name'] ?: 'Pro Artisan';
+$raw_tvet = trim((string)($fundi['tvet_level'] ?? ''));
+$tvet_level = ($raw_tvet !== '' && strtolower($raw_tvet) !== 'none') ? ucfirst($raw_tvet) : 'Certified Artisan';
+$rating_val = $fundi['rating'] ? number_format((float)$fundi['rating'], 1) : 'New';
+$review_count = (int)($fundi['review_count'] ?? 0);
+$resume_url = "../../generate_resume.php?id=" . $view_user_id;
 
-// Determine category banner background
-$cat_slug = strtolower($fundi['cat_name'] ?? '');
-$bg_image_url = 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop'; // Default
+function resolvePortfolioImageUrl($raw_url) {
+    $url = trim((string)$raw_url);
+    if ($url === '') return '';
+    if (preg_match('#^https?://#i', $url)) return $url;
+    // Strip leading slashes or legacy project folder prefixes if stored in DB
+    $url = ltrim($url, '/');
+    $url = preg_replace('#^mbokahub(-php)?/#i', '', $url);
+    return '../../' . $url;
+}
 
-if (strpos($cat_slug, 'mason') !== false || strpos($cat_slug, 'build') !== false || strpos($cat_slug, 'construct') !== false) {
-    $bg_image_url = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2071&auto=format&fit=crop'; // Masonry/Construction
-} elseif (strpos($cat_slug, 'ict') !== false || strpos($cat_slug, 'tech') !== false || strpos($cat_slug, 'computer') !== false || strpos($cat_slug, 'software') !== false || strpos($cat_slug, 'web') !== false) {
-    $bg_image_url = 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop'; // ICT/Tech
-} elseif (strpos($cat_slug, 'plumb') !== false) {
-    $bg_image_url = 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?q=80&w=2070&auto=format&fit=crop'; // Plumbing
-} elseif (strpos($cat_slug, 'electric') !== false) {
-    $bg_image_url = 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=2069&auto=format&fit=crop'; // Electrical
-} elseif (strpos($cat_slug, 'carpent') !== false || strpos($cat_slug, 'wood') !== false) {
-    $bg_image_url = 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?q=80&w=2070&auto=format&fit=crop'; // Carpentry
-} elseif (strpos($cat_slug, 'paint') !== false) {
-    $bg_image_url = 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=2070&auto=format&fit=crop'; // Painting
+$projects_json = [];
+foreach ($gallery as $item) {
+    $raw_date = $item['completion_date'] ?? '';
+    $ts = $raw_date ? strtotime($raw_date) : false;
+    $projects_json[] = [
+        'id' => (int)($item['id'] ?? 0),
+        'title' => (string)($item['title'] ?? 'Untitled Project'),
+        'description' => (string)($item['description'] ?? ''),
+        'image_url' => resolvePortfolioImageUrl($item['image_url'] ?? ''),
+        'year' => $ts ? date('Y', $ts) : '',
+        'date_formatted' => $ts ? date('M j, Y', $ts) : 'Completed',
+    ];
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($full_name); ?> | Professional Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title><?php echo htmlspecialchars($full_name); ?> | MbokaHub Portfolio</title>
+    <link rel="icon" type="image/png" href="../../assets/images/mbokahub-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
-        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
-        .vibrant-gradient { background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); }
-        
-        /* Hero Background with Parallax Effect */
-        .hero-banner {
-            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('<?php echo $bg_image_url; ?>');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 75% 45% at 15% 0%, rgba(0, 82, 165, 0.08), transparent 65%),
+                radial-gradient(ellipse 55% 40% at 90% 10%, rgba(249, 115, 22, 0.08), transparent 65%),
+                radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
         }
-
-        .floating { animation: floating 3s ease-in-out infinite; }
-        @keyframes floating {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 82, 165, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 82, 165, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
         }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        
-        /* Smooth section transition */
-        .section-curve {
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 100%;
-            overflow: hidden;
-            line-height: 0;
-            transform: rotate(180deg);
-        }
-
-        .section-curve svg {
-            position: relative;
-            display: block;
-            width: calc(100% + 1.3px);
-            height: 80px;
-        }
-
-        .section-curve .shape-fill {
-            fill: #f8fafc;
-        }
+        .vibrant-gradient { background: linear-gradient(135deg, #0A2A5E 0%, #0052A5 50%, #F97316 100%); }
+        .vibrant-orange { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); }
+        .vibrant-blue { background: linear-gradient(135deg, #0A2A5E 0%, #0052A5 100%); }
     </style>
 </head>
-<body class="text-slate-900 leading-tight">
+<body class="text-slate-900 antialiased selection:bg-orange-500/20 selection:text-[#0A2A5E]">
 
     <!-- Sticky Navigation -->
-    <nav id="main-nav" class="fixed top-6 left-0 right-0 z-[100] px-4 transition-transform duration-300">
-        <div class="max-w-6xl mx-auto glass rounded-3xl p-3 flex items-center justify-between shadow-xl shadow-slate-200/50">
-            <div class="flex items-center gap-3 ml-2">
-                <div class="w-10 h-10 vibrant-gradient rounded-xl flex items-center justify-center text-white font-black shadow-lg shadow-emerald-200">M</div>
-                <span class="font-black text-sm tracking-tighter">MBOKAHUB<span class="text-emerald-500">PRO</span></span>
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="../../index.php" class="flex items-center group" title="Back to MbokaHub">
+                    <img src="../../assets/images/mbokahub-logo.png" alt="MbokaHub" class="h-10 md:h-12 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform">
+                </a>
+                <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200/60">Pro Portfolio</span>
             </div>
-            <div class="hidden md:flex gap-8">
-                <a href="#projects" class="py-2 text-xs font-bold text-slate-600 hover:text-emerald-500 transition-colors">Portfolio</a>
-                <a href="#journey" class="py-2 text-xs font-bold text-slate-600 hover:text-emerald-500 transition-colors">Career Journey</a>
-                <a href="#gigs" class="py-2 text-xs font-bold text-slate-600 hover:text-emerald-500 transition-colors">Services</a>
-            </div>
-            <div class="flex gap-4">
-                <a href="#hire" class="px-6 py-2.5 bg-slate-900 text-white rounded-2xl text-xs font-bold hover:scale-105 transition-all shadow-lg active:scale-95">Hire Me</a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs font-bold text-slate-600">
+                <a href="#projects" class="hover:text-[#0052A5] transition-colors">Portfolio</a>
+                <a href="#journey" class="hover:text-[#0052A5] transition-colors">Career Journey</a>
+                <a href="#gigs" class="hover:text-[#0052A5] transition-colors">Services</a>
+                <a href="#certs" class="hover:text-[#0052A5] transition-colors">Certifications</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                    <i class="fas fa-location-dot text-orange-500"></i>
+                    <?php echo htmlspecialchars($location); ?>
+                </span>
+                <a href="#hire" class="vibrant-orange text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-orange-500/20 hover:opacity-95 active:scale-95 transition-all flex items-center gap-2">
+                    <i class="fas fa-envelope text-[11px]"></i>
+                    Hire Me
+                </a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <main class="overflow-x-hidden">
-        
-        <!-- Immersive Hero Section -->
-        <section class="hero-banner min-h-[95vh] flex items-center justify-center relative px-4 pt-24 pb-32">
-            <!-- Smooth Design Curve Transition -->
-            <div class="section-curve">
-                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-                </svg>
-            </div>
-            
-            <div class="max-w-6xl mx-auto w-full relative z-10">
-                <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-20 text-center md:text-left">
-                    <!-- Left Side: Profile Picture -->
-                    <div class="relative group shrink-0">
-                        <div class="absolute inset-0 vibrant-gradient blur-3xl opacity-40 scale-125 group-hover:scale-150 transition-transform duration-700"></div>
-                        <div class="w-48 h-48 md:w-64 md:h-64 rounded-[4.5rem] bg-white/10 backdrop-blur-xl p-3 shadow-2xl relative z-10 floating">
-                            <div class="w-full h-full rounded-[4rem] bg-slate-100 flex items-center justify-center overflow-hidden border-4 border-white shadow-inner">
-                                <?php if ($profile_pic): ?>
-                                    <img src="<?php echo htmlspecialchars($profile_pic); ?>" class="w-full h-full object-cover">
-                                <?php else: ?>
-                                    <span class="text-7xl font-black text-slate-300"><?php echo substr($fundi['first_name'], 0, 1); ?></span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                        <?php if ($fundi['is_verified']): ?>
-                        <div class="absolute bottom-6 right-6 bg-emerald-500 text-white w-14 h-14 rounded-3xl flex items-center justify-center border-4 border-white shadow-2xl z-20">
-                            <i class="fas fa-check text-base"></i>
-                        </div>
-                        <?php endif; ?>
-                    </div>
+    <main>
+        <!-- Split Editorial Hero Section -->
+        <section class="relative overflow-hidden border-b border-slate-200/70 bg-white/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-                    <!-- Right Side: Content -->
-                    <div class="flex-1">
-                        <div class="inline-flex items-center gap-3 px-6 py-2 bg-emerald-500/20 backdrop-blur-md text-emerald-400 rounded-full text-[12px] font-black uppercase tracking-[0.2em] mb-8 border border-emerald-500/30 mx-auto md:mx-0">
-                            <i class="fas <?php echo $fundi['icon_class'] ?: 'fa-hammer'; ?> text-xs"></i>
-                            <?php echo htmlspecialchars($fundi['cat_name'] ?: 'PRO ARTISAN'); ?>
+                    <!-- Left Column: Editorial Intro -->
+                    <div class="lg:col-span-7 relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200/80 text-[11px] font-extrabold uppercase tracking-wider mb-5">
+                            <i class="fas <?php echo htmlspecialchars($fundi['icon_class'] ?: 'fa-hammer'); ?> text-orange-500"></i>
+                            Certified <?php echo htmlspecialchars($category_name); ?>
                         </div>
-                        
-                        <h1 class="text-5xl md:text-6xl lg:text-8xl font-black text-white tracking-tightest mb-8 leading-[0.9]">
-                            I build with <span class="text-emerald-400 italic">Precision</span>,<br>
-                            here in <span class="underline decoration-blue-500 underline-offset-8"><?php echo htmlspecialchars($fundi['location'] ?: 'Kenya'); ?></span>.
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0A2A5E] tracking-tight leading-[1.08] mb-5">
+                            I build with <span class="text-[#F97316] italic">Precision</span>,<br>
+                            here in <span class="relative inline-block">
+                                <?php echo htmlspecialchars($location); ?>
+                                <span class="absolute left-0 -bottom-1 w-full h-1.5 rounded-full bg-gradient-to-r from-[#0052A5] to-[#F97316]"></span>
+                            </span>.
                         </h1>
-                        
-                        <p class="text-slate-300 text-xl md:text-2xl font-light leading-relaxed mb-12 max-w-2xl">
-                            <?php echo htmlspecialchars($fundi['bio'] ?: "Professional artisan specialized in high-quality craftsmanship and dedicated service delivery."); ?>
+
+                        <p class="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mb-8">
+                            <?php echo htmlspecialchars($fundi['bio'] ?: "Hardworking " . $category_name . " committed to delivering high-quality workmanship, safety standards, and reliable service."); ?>
                         </p>
-                        
-                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
-                            <a href="#hire" class="px-10 py-5 bg-emerald-500 text-white rounded-3xl font-black text-sm uppercase tracking-widest hover:bg-emerald-400 hover:scale-105 transition-all shadow-2xl shadow-emerald-500/40">
-                                Send Request
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 mb-8">
+                            <a href="#hire" class="vibrant-orange text-white px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 hover:opacity-95 active:scale-[0.98] transition-all inline-flex items-center gap-2">
+                                Send Request <i class="fas fa-arrow-right text-xs"></i>
                             </a>
-                            <a href="#projects" class="px-10 py-5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-3xl font-black text-sm uppercase tracking-widest hover:bg-white/20 transition-all">
-                                Gallery
+                            <a href="#projects" onclick="viewGalleryFirst(event)" class="bg-white border border-slate-200 text-[#0A2A5E] px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider hover:border-[#0052A5] hover:text-[#0052A5] transition-all">
+                                View Gallery
                             </a>
-                            <a href="/mbokahub/generate_resume.php?id=<?php echo $view_user_id; ?>" target="_blank" class="px-10 py-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-3xl font-black text-sm uppercase tracking-widest hover:scale-105 transition-all flex items-center gap-2">
-                                <i class="fas fa-file-pdf"></i> Resume
+                            <a href="<?php echo htmlspecialchars($resume_url); ?>" target="_blank" class="vibrant-blue text-white px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-blue-900/15 hover:opacity-95 transition-all inline-flex items-center gap-2">
+                                <i class="fas fa-file-pdf text-orange-300"></i> Resume
                             </a>
                         </div>
+
+                        <!-- Trust & Credentials Strip -->
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 border-t border-slate-200/80 text-xs font-semibold text-slate-600">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-check-circle text-[#0052A5]"></i>
+                                <?php echo htmlspecialchars($tvet_level); ?>
+                            </span>
+                            <span class="text-slate-300">&bull;</span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-star text-amber-500"></i>
+                                <?php echo htmlspecialchars($rating_val); ?> (<?php echo $review_count; ?> reviews)
+                            </span>
+                            <span class="text-slate-300">&bull;</span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-location-dot text-orange-500"></i>
+                                Based in <?php echo htmlspecialchars($location); ?>
+                            </span>
+                            <span class="text-slate-300">&bull;</span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-layer-group text-[#0052A5]"></i>
+                                <?php echo count($gallery); ?> Showcased Projects
+                            </span>
+                        </div>
                     </div>
+
+                    <!-- Right Column: Architectural Portrait Showcase -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative rounded-3xl overflow-hidden bg-[#0A2A5E] p-6 sm:p-8 shadow-2xl shadow-blue-950/20">
+                            <!-- Subtle blueprint pattern overlay -->
+                            <div class="absolute inset-0 blueprint-grid opacity-30 pointer-events-none"></div>
+                            <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-orange-500/20 blur-2xl pointer-events-none"></div>
+
+                            <!-- Portrait Frame -->
+                            <div class="relative z-10 aspect-[4/4] max-w-sm mx-auto rounded-2xl overflow-hidden border-2 border-white/20 bg-gradient-to-br from-[#0052A5] to-[#0A2A5E] shadow-xl">
+                                <?php if ($profile_pic !== ''): ?>
+                                    <img src="<?php echo htmlspecialchars($profile_pic); ?>"
+                                         alt="<?php echo htmlspecialchars($full_name); ?>"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                         class="w-full h-full object-cover">
+                                    <div class="hidden w-full h-full vibrant-gradient flex-col items-center justify-center text-white p-6 text-center">
+                                        <span class="text-6xl font-black tracking-tight mb-2"><?php echo htmlspecialchars($initials); ?></span>
+                                        <span class="text-xs font-bold uppercase tracking-widest text-blue-100"><?php echo htmlspecialchars($category_name); ?></span>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="w-full h-full vibrant-gradient flex flex-col items-center justify-center text-white p-6 text-center">
+                                        <span class="text-6xl font-black tracking-tight mb-2"><?php echo htmlspecialchars($initials); ?></span>
+                                        <span class="text-xs font-bold uppercase tracking-widest text-blue-100"><?php echo htmlspecialchars($category_name); ?></span>
+                                    </div>
+                                <?php endif; ?>
+
+                                <!-- Available Pill -->
+                                <div class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    <span class="text-[11px] font-bold text-[#0A2A5E]">Available for Hire</span>
+                                </div>
+
+                                <?php if (!empty($fundi['is_verified'])): ?>
+                                <div class="absolute top-3.5 right-3.5 bg-[#0052A5] text-white px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 text-[11px] font-bold">
+                                    <i class="fas fa-shield-check"></i> Verified
+                                </div>
+                                <?php endif; ?>
+
+                                <!-- Nameplate -->
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-4 pt-10 text-white">
+                                    <h2 class="text-lg font-extrabold leading-tight"><?php echo htmlspecialchars($full_name); ?></h2>
+                                    <p class="text-xs text-orange-300 font-semibold"><?php echo htmlspecialchars($category_name); ?> &bull; <?php echo htmlspecialchars($location); ?></p>
+                                </div>
+                            </div>
+
+                            <!-- Mini Project Thumbnails Strip (from Gallery if available) -->
+                            <?php if (!empty($gallery)): ?>
+                            <div class="relative z-10 mt-4 grid grid-cols-3 gap-2.5 max-w-sm mx-auto">
+                                <?php foreach (array_slice($projects_json, 0, 3) as $tIdx => $thumb): ?>
+                                <button type="button" onclick="openProjectModal(<?php echo $tIdx; ?>)" class="aspect-[4/3] rounded-xl overflow-hidden border border-white/20 bg-slate-800 hover:scale-105 transition-transform relative">
+                                    <img src="<?php echo htmlspecialchars($thumb['image_url']); ?>"
+                                         loading="lazy" alt="<?php echo htmlspecialchars($thumb['title']); ?>"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                         class="w-full h-full object-cover">
+                                    <div class="hidden w-full h-full items-center justify-center text-white/50 text-xs">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                </button>
+                                <?php endforeach; ?>
+                            </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
         <!-- Main Content Area -->
-        <section class="max-w-7xl mx-auto px-4 pt-12 pb-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                
-                <!-- Project Gallery -->
-                <div class="lg:col-span-8" id="projects">
-                    <div class="mb-12">
-                        <h2 class="text-3xl font-black mb-2 px-2 italic">Featured Works</h2>
-                        <div class="w-20 h-2 vibrant-gradient rounded-full ml-2"></div>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+
+                <!-- Left 8 Cols: Projects & Career Journey -->
+                <div class="lg:col-span-8 space-y-14">
+
+                    <!-- Project Gallery -->
+                    <div id="projects">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-extrabold text-[#0A2A5E] tracking-tight flex items-center gap-2.5">
+                                    <span class="w-1.5 h-7 rounded-full vibrant-orange"></span>
+                                    Featured Works
+                                </h2>
+                                <p class="text-xs text-slate-500 font-medium mt-1 ml-4">Verified completed projects &amp; craftsmanship</p>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-[#0052A5]">
+                                <?php echo count($gallery); ?> Projects
+                            </span>
+                        </div>
+
+                        <?php if (empty($gallery)): ?>
+                            <div class="p-12 bg-white rounded-3xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-400">
+                                <i class="fas fa-images text-4xl mb-3 text-slate-300"></i>
+                                <p class="font-bold text-xs uppercase tracking-widest">No projects showcased yet</p>
+                            </div>
+                        <?php else: ?>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <?php foreach ($projects_json as $pIdx => $item): ?>
+                                <article onclick="openProjectModal(<?php echo $pIdx; ?>)"
+                                         role="button" tabindex="0"
+                                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal(<?php echo $pIdx; ?>);}"
+                                         class="group cursor-pointer bg-white p-3.5 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-blue-900/10 hover:border-orange-300 hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
+                                    <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-slate-100 relative">
+                                        <?php if ($item['image_url'] !== ''): ?>
+                                        <img src="<?php echo htmlspecialchars($item['image_url']); ?>"
+                                             loading="lazy" alt="<?php echo htmlspecialchars($item['title']); ?>"
+                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                        <div class="hidden w-full h-full items-center justify-center flex-col gap-2 text-slate-400 bg-gradient-to-br from-slate-100 to-blue-50">
+                                            <i class="fas fa-image text-3xl text-[#0052A5]/40"></i>
+                                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Preview Unavailable</span>
+                                        </div>
+                                        <?php else: ?>
+                                        <div class="w-full h-full flex items-center justify-center flex-col gap-2 text-slate-400 bg-gradient-to-br from-slate-100 to-blue-50">
+                                            <i class="fas fa-image text-3xl text-[#0052A5]/40"></i>
+                                        </div>
+                                        <?php endif; ?>
+                                        <span class="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity bg-[#0A2A5E]/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full backdrop-blur-sm">
+                                            <i class="fas fa-expand-alt mr-1"></i> View Details
+                                        </span>
+                                    </div>
+                                    <div class="px-2 pb-2 flex-1 flex flex-col">
+                                        <div class="flex justify-between items-start gap-2 mb-1.5">
+                                            <h3 class="font-bold text-lg text-[#0A2A5E] group-hover:text-[#0052A5] transition-colors"><?php echo htmlspecialchars($item['title']); ?></h3>
+                                            <?php if ($item['year'] !== ''): ?>
+                                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-600 shrink-0">
+                                                <?php echo htmlspecialchars($item['year']); ?>
+                                            </span>
+                                            <?php endif; ?>
+                                        </div>
+                                        <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed"><?php echo htmlspecialchars($item['description']); ?></p>
+                                    </div>
+                                </article>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
 
-                    <?php if (empty($gallery)): ?>
-                        <div class="p-20 bg-slate-50 rounded-[3rem] border-4 border-dashed border-slate-100 flex flex-col items-center justify-center text-slate-300">
-                            <i class="fas fa-image text-5xl mb-4"></i>
-                            <p class="font-bold uppercase text-[10px] tracking-widest">No projects showcased yet</p>
-                        </div>
-                    <?php else: ?>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <?php foreach ($gallery as $item): ?>
-                            <div class="group relative bg-white p-4 rounded-[3.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-50">
-                                <div class="aspect-[4/3] rounded-[2.5rem] overflow-hidden mb-6">
-                                    <img src="../../<?php echo htmlspecialchars($item['image_url']); ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                                </div>
-                                <div class="px-4 pb-4">
-                                    <div class="flex justify-between items-start mb-2">
-                                        <h3 class="font-black text-xl text-slate-900"><?php echo htmlspecialchars($item['title']); ?></h3>
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase"><?php echo date("Y", strtotime($item['completion_date'])); ?></span>
-                                    </div>
-                                    <p class="text-slate-500 text-sm line-clamp-2"><?php echo htmlspecialchars($item['description']); ?></p>
-                                </div>
-                            </div>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-
                     <!-- Experience Timeline -->
-                    <div class="mt-20" id="journey">
-                        <div class="mb-12">
-                            <h2 class="text-3xl font-black mb-2 px-2 italic">Career Journey</h2>
-                            <div class="w-16 h-2 bg-blue-500 rounded-full ml-2"></div>
+                    <div id="journey">
+                        <div class="mb-6">
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-[#0A2A5E] tracking-tight flex items-center gap-2.5">
+                                <span class="w-1.5 h-7 rounded-full vibrant-blue"></span>
+                                Career Journey
+                            </h2>
+                            <p class="text-xs text-slate-500 font-medium mt-1 ml-4">Work history and field experience</p>
                         </div>
 
-                        <div class="space-y-6">
-                            <?php foreach ($experiences as $exp): ?>
-                            <div class="bg-white p-8 rounded-[3rem] border border-slate-50 shadow-sm flex flex-col md:flex-row gap-6 relative overflow-hidden group">
-                                <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 -mr-16 -mt-16 rounded-full group-hover:scale-150 transition-all"></div>
-                                <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-2xl shrink-0">💼</div>
-                                <div class="relative z-10 flex-1">
-                                    <h4 class="text-2xl font-black text-slate-900 mb-1"><?php echo htmlspecialchars($exp['role']); ?></h4>
-                                    <div class="flex items-center gap-3 text-xs font-bold text-emerald-600 uppercase tracking-widest mb-4">
-                                        <span><?php echo htmlspecialchars($exp['company']); ?></span>
-                                        <span class="text-slate-200">|</span>
-                                        <span class="text-slate-400"><?php echo date("M Y", strtotime($exp['start_date'])); ?> - <?php echo $exp['end_date'] ? date("M Y", strtotime($exp['end_date'])) : "Present"; ?></span>
-                                    </div>
-                                    <p class="text-slate-500 leading-relaxed text-sm"><?php echo htmlspecialchars($exp['description']); ?></p>
-                                </div>
+                        <?php if (empty($experiences)): ?>
+                            <div class="p-10 bg-white rounded-3xl border border-slate-100 text-center text-slate-400 text-xs font-bold uppercase tracking-widest">
+                                Experience details coming soon
                             </div>
-                            <?php endforeach; ?>
-                        </div>
+                        <?php else: ?>
+                            <div class="space-y-4">
+                                <?php foreach ($experiences as $exp): ?>
+                                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-blue-200 transition-all flex flex-col sm:flex-row gap-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052A5] flex items-center justify-center text-lg shrink-0">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                            <h4 class="text-lg font-extrabold text-[#0A2A5E]"><?php echo htmlspecialchars($exp['role']); ?></h4>
+                                            <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                                                <?php echo date("M Y", strtotime($exp['start_date'])); ?> – <?php echo $exp['end_date'] ? date("M Y", strtotime($exp['end_date'])) : "Present"; ?>
+                                            </span>
+                                        </div>
+                                        <p class="text-xs font-bold text-orange-600 uppercase tracking-wider mb-2.5"><?php echo htmlspecialchars($exp['company']); ?></p>
+                                        <p class="text-slate-600 leading-relaxed text-sm"><?php echo htmlspecialchars($exp['description']); ?></p>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
 
-                <!-- Right Sidebar -->
-                <div class="lg:col-span-4 space-y-12">
-                    
+                <!-- Right 4 Cols: Sidebar -->
+                <aside class="lg:col-span-4 space-y-8">
+
                     <!-- Quick Hiring Card -->
-                    <div id="hire" class="vibrant-gradient p-8 rounded-[3.5rem] text-white shadow-2xl shadow-emerald-200 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
-                        <h3 class="text-2xl font-black mb-4 relative z-10 italic">Ready to start?</h3>
-                        <p class="text-white/80 text-sm font-medium mb-8 relative z-10 leading-relaxed">
-                            I am currently available for new projects in <?php echo htmlspecialchars($fundi['location'] ?: 'your area'); ?>. 
+                    <div id="hire" class="vibrant-blue p-7 rounded-3xl text-white shadow-xl shadow-blue-950/20 relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-orange-500/25 rounded-full blur-2xl pointer-events-none"></div>
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/15 text-orange-300 mb-3">Direct Booking</span>
+                        <h3 class="text-2xl font-extrabold mb-2 relative z-10">Ready to start?</h3>
+                        <p class="text-blue-100 text-sm mb-6 relative z-10 leading-relaxed">
+                            Available for new projects in <?php echo htmlspecialchars($location); ?>. Send a request or download my full CV.
                         </p>
-                        <a href="../../login.php" class="block w-full py-5 bg-white text-emerald-600 text-center rounded-3xl font-black shadow-xl hover:scale-105 transition-all relative z-10 mb-3">
-                            SEND A DIRECT REQUEST
-                        </a>
-                        <a href="/mbokahub/generate_resume.php?id=<?php echo $view_user_id; ?>" target="_blank" class="block w-full py-5 bg-slate-900 text-white text-center rounded-3xl font-black shadow-xl hover:bg-slate-800 transition-all relative z-10 flex items-center justify-center gap-2">
-                            <i class="fas fa-file-pdf text-rose-400"></i> DOWNLOAD RESUME (PDF)
-                        </a>
+                        <div class="space-y-3 relative z-10">
+                            <a href="../../index.php" class="block w-full py-3.5 vibrant-orange text-white text-center rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 hover:opacity-95 transition-all">
+                                Send a Direct Request
+                            </a>
+                            <a href="<?php echo htmlspecialchars($resume_url); ?>" target="_blank" class="w-full py-3.5 bg-white text-[#0A2A5E] text-center rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-file-pdf text-orange-500"></i> Download Resume (PDF)
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Verified Certs -->
-                    <div>
-                        <h3 class="text-xl font-black mb-6 px-2">Certifications</h3>
-                        <div class="grid grid-cols-1 gap-4">
-                            <?php foreach ($certs as $cert): ?>
-                            <div class="bg-amber-50/50 p-6 rounded-[2.5rem] border border-amber-100 flex items-center gap-4">
-                                <div class="text-3xl opacity-50">🎓</div>
-                                <div>
-                                    <h4 class="font-black text-slate-900 text-sm"><?php echo htmlspecialchars($cert['title']); ?></h4>
-                                    <p class="text-[10px] font-bold text-amber-700 uppercase tracking-widest"><?php echo htmlspecialchars($cert['institution']); ?></p>
-                                </div>
-                            </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                    <!-- Marketplace Gigs -->
-                    <div>
-                        <h3 class="text-xl font-black mb-6 px-2">Productized Gigs</h3>
-                        <div class="space-y-4">
-                            <?php foreach ($gigs as $gig): ?>
-                            <div class="bg-white p-5 rounded-[2.5rem] border border-slate-100 flex items-center gap-4 group cursor-pointer hover:border-emerald-500/20 shadow-sm hover:shadow-xl transition-all">
-                                <div class="w-16 h-16 bg-slate-50 rounded-[1.5rem] flex items-center justify-center text-2xl group-hover:scale-110 transition-all overflow-hidden">
-                                     <?php if ($gig['image_url']): ?>
-                                        <img src="../../<?php echo htmlspecialchars($gig['image_url']); ?>" class="w-full h-full object-cover">
-                                     <?php else: ?>
-                                        ✨
-                                     <?php endif; ?>
-                                </div>
-                                <div class="flex-1">
-                                    <h4 class="text-sm font-black text-slate-900"><?php echo htmlspecialchars($gig['title']); ?></h4>
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-[10px] font-bold text-emerald-600 uppercase">KSh <?php echo number_format($gig['price_amount']); ?></span>
-                                        <?php if (!$gig['is_active']): ?>
-                                            <span class="text-[8px] px-2 py-0.5 bg-slate-100 text-slate-400 rounded-full font-black uppercase">Verified</span>
-                                        <?php endif; ?>
+                    <div id="certs" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <h3 class="text-lg font-extrabold text-[#0A2A5E] mb-4 flex items-center gap-2">
+                            <i class="fas fa-award text-orange-500"></i> Certifications
+                        </h3>
+                        <?php if (empty($certs)): ?>
+                            <p class="text-xs text-slate-400 font-semibold">No certifications listed yet.</p>
+                        <?php else: ?>
+                            <div class="space-y-3">
+                                <?php foreach ($certs as $cert): ?>
+                                <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100 flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-white text-[#0052A5] flex items-center justify-center shrink-0 shadow-sm">
+                                        <i class="fas fa-graduation-cap text-sm"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="font-bold text-[#0A2A5E] text-sm leading-snug"><?php echo htmlspecialchars($cert['title']); ?></h4>
+                                        <p class="text-[11px] font-bold text-orange-600 uppercase tracking-wider mt-0.5"><?php echo htmlspecialchars($cert['institution']); ?></p>
                                     </div>
                                 </div>
+                                <?php endforeach; ?>
                             </div>
-                            <?php endforeach; ?>
-                        </div>
+                        <?php endif; ?>
                     </div>
 
-                </div>
+                    <!-- Productized Gigs / Services -->
+                    <div id="gigs" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <h3 class="text-lg font-extrabold text-[#0A2A5E] mb-4 flex items-center gap-2">
+                            <i class="fas fa-tools text-[#0052A5]"></i> Services &amp; Rates
+                        </h3>
+                        <?php if (empty($gigs)): ?>
+                            <p class="text-xs text-slate-400 font-semibold">Contact directly for custom quotes.</p>
+                        <?php else: ?>
+                            <div class="space-y-3">
+                                <?php foreach ($gigs as $gig): ?>
+                                <div class="p-3.5 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-white hover:border-orange-300 hover:shadow-md transition-all flex items-center gap-3.5">
+                                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shrink-0 overflow-hidden border border-slate-100">
+                                        <?php if (!empty($gig['image_url'])): ?>
+                                            <img src="../../<?php echo htmlspecialchars($gig['image_url']); ?>" loading="lazy" alt="" class="w-full h-full object-cover">
+                                        <?php else: ?>
+                                            <i class="fas fa-wrench text-[#0052A5]"></i>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="text-sm font-bold text-[#0A2A5E] truncate"><?php echo htmlspecialchars($gig['title']); ?></h4>
+                                        <div class="flex items-center justify-between mt-0.5">
+                                            <span class="text-xs font-extrabold text-orange-600">KSh <?php echo number_format((float)$gig['price_amount']); ?></span>
+                                            <?php if (!$gig['is_active']): ?>
+                                                <span class="text-[9px] px-2 py-0.5 bg-blue-50 text-[#0052A5] rounded-full font-bold uppercase">Completed</span>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                </aside>
             </div>
         </section>
     </main>
 
-    <footer class="py-20 border-t border-slate-100">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-             <div class="w-16 h-16 vibrant-gradient rounded-[2rem] flex items-center justify-center text-2xl text-white font-black mx-auto mb-8 shadow-2xl">M</div>
-             <p class="text-slate-400 font-bold text-xs uppercase tracking-widest">Built with passion on MbokaHub</p>
-             <p class="text-slate-300 text-[10px] mt-4">&copy; 2026 MbokaHub Technologies. All rights reserved.</p>
+    <footer class="bg-white border-t border-slate-200/70 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="../../index.php" class="flex items-center">
+                <img src="../../assets/images/mbokahub-logo.png" alt="MbokaHub" class="h-9 w-auto object-contain mix-blend-multiply">
+            </a>
+            <p class="text-slate-400 text-xs font-semibold">&copy; <?php echo date('Y'); ?> MbokaHub Technologies. All rights reserved.</p>
         </div>
     </footer>
 
-    <script>
-        let lastScrollTop = 0;
-        const navbar = document.getElementById('main-nav');
+    <!-- Project Details Modal with Prev/Next Navigation -->
+    <div id="project-modal" class="fixed inset-0 z-[120] hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div class="absolute inset-0 bg-[#0A2A5E]/75 backdrop-blur-sm" onclick="closeProjectModal()"></div>
+        <div class="relative z-10 min-h-full flex items-center justify-center p-3 sm:p-6 pointer-events-none">
+            <div class="pointer-events-auto w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/80 flex flex-col max-h-[92vh]">
+                <!-- Modal Image Header -->
+                <div class="relative bg-slate-900 aspect-[16/10] sm:aspect-[16/9] shrink-0 overflow-hidden">
+                    <img id="pm-image" src="" alt="" class="w-full h-full object-cover"
+                         onerror="this.classList.add('hidden'); document.getElementById('pm-image-fallback').classList.remove('hidden');">
+                    <div id="pm-image-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-slate-400 bg-gradient-to-br from-[#0A2A5E] to-slate-900">
+                        <i class="fas fa-image text-4xl text-white/30 mb-2"></i>
+                        <span class="text-xs font-bold uppercase tracking-widest text-white/50">No Preview Image</span>
+                    </div>
 
-        window.addEventListener('scroll', function() {
-            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            if (scrollTop > lastScrollTop && scrollTop > 100) {
-                // Scrolling down past 100px - hide navbar
-                navbar.style.transform = 'translateY(-150%)';
-            } else {
-                // Scrolling up - show navbar
-                navbar.style.transform = 'translateY(0)';
+                    <!-- Close Button -->
+                    <button type="button" onclick="closeProjectModal()" aria-label="Close modal"
+                            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-950/60 hover:bg-rose-500 text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                    <!-- Counter Pill -->
+                    <div id="pm-counter" class="absolute top-4 left-4 bg-slate-950/60 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1.5 rounded-full">
+                        1 / 1
+                    </div>
+
+                    <!-- Prev / Next Image Overlay Buttons -->
+                    <button type="button" id="pm-prev-overlay" onclick="navigateProject(-1)" aria-label="Previous project"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-orange-500 hover:text-white text-[#0A2A5E] shadow-lg flex items-center justify-center transition-all">
+                        <i class="fas fa-chevron-left text-sm"></i>
+                    </button>
+                    <button type="button" id="pm-next-overlay" onclick="navigateProject(1)" aria-label="Next project"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-orange-500 hover:text-white text-[#0A2A5E] shadow-lg flex items-center justify-center transition-all">
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="p-5 sm:p-8 overflow-y-auto flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <h3 id="pm-title" class="text-xl sm:text-2xl font-extrabold text-[#0A2A5E]"></h3>
+                        <span id="pm-date" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200/70"></span>
+                    </div>
+                    <p id="pm-description" class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Modal Footer Navigation -->
+                <div class="px-5 sm:px-8 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="pm-prev-btn" onclick="navigateProject(-1)"
+                                class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-[#0A2A5E] hover:border-[#0052A5] hover:text-[#0052A5] text-xs font-bold transition-all flex items-center gap-1.5">
+                            <i class="fas fa-arrow-left text-[11px]"></i> Previous
+                        </button>
+                        <button type="button" id="pm-next-btn" onclick="navigateProject(1)"
+                                class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-[#0A2A5E] hover:border-[#0052A5] hover:text-[#0052A5] text-xs font-bold transition-all flex items-center gap-1.5">
+                            Next <i class="fas fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </div>
+                    <a href="#hire" onclick="closeProjectModal()" class="vibrant-orange text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm hover:opacity-95 transition-all">
+                        Request Similar Work
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const portfolioProjects = <?php echo json_encode($projects_json, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+        let currentProjectIndex = 0;
+
+        function viewGalleryFirst(e) {
+            if (e) e.preventDefault();
+            const projectsSection = document.getElementById('projects');
+            if (projectsSection) {
+                projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-            lastScrollTop = scrollTop;
+            if (portfolioProjects.length > 0) {
+                setTimeout(() => openProjectModal(0), 250);
+            }
+        }
+
+        function openProjectModal(index) {
+            if (!portfolioProjects.length) return;
+            currentProjectIndex = (index + portfolioProjects.length) % portfolioProjects.length;
+            renderProjectModal();
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function navigateProject(delta) {
+            if (portfolioProjects.length <= 1) return;
+            currentProjectIndex = (currentProjectIndex + delta + portfolioProjects.length) % portfolioProjects.length;
+            renderProjectModal();
+        }
+
+        function renderProjectModal() {
+            const p = portfolioProjects[currentProjectIndex];
+            const img = document.getElementById('pm-image');
+            const fallback = document.getElementById('pm-image-fallback');
+
+            if (p.image_url) {
+                img.src = p.image_url;
+                img.alt = p.title;
+                img.classList.remove('hidden');
+                fallback.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                fallback.classList.remove('hidden');
+            }
+
+            document.getElementById('pm-title').textContent = p.title;
+            document.getElementById('pm-date').textContent = p.date_formatted;
+            document.getElementById('pm-description').textContent = p.description || 'No additional description provided.';
+            document.getElementById('pm-counter').textContent = `${currentProjectIndex + 1} / ${portfolioProjects.length}`;
+
+            const hasMultiple = portfolioProjects.length > 1;
+            ['pm-prev-overlay', 'pm-next-overlay', 'pm-prev-btn', 'pm-next-btn'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', !hasMultiple);
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            const modal = document.getElementById('project-modal');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeProjectModal();
+            if (e.key === 'ArrowLeft') navigateProject(-1);
+            if (e.key === 'ArrowRight') navigateProject(1);
         });
     </script>
+
 </body>
 </html>

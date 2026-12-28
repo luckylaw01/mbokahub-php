@@ -10,59 +10,74 @@ $is_logged_in = isset($_SESSION['user_id']);
 $user_name = $_SESSION['name'] ?? '';
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo $current_lang; ?>">
+<html lang="<?php echo $current_lang; ?>" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>MbokaHub - <?php echo $page_title ?? 'Artisan Marketplace'; ?></title>
+    <link rel="icon" type="image/png" href="assets/images/mbokahub-logo.png">
+    <!-- Preconnect to external CDNs for faster first paint -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://ui-avatars.com">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .vibrant-gradient { background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); }
-        .glassmorphism { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 80% 45% at 20% -5%, rgba(0, 82, 165, 0.10), transparent 65%),
+                radial-gradient(ellipse 60% 40% at 90% 10%, rgba(249, 115, 22, 0.10), transparent 65%),
+                radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+        }
+        .vibrant-gradient { background: linear-gradient(135deg, #0A2A5E 0%, #0052A5 48%, #F97316 100%); }
+        .vibrant-orange { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); }
+        .vibrant-blue { background: linear-gradient(135deg, #0A2A5E 0%, #0052A5 100%); }
+        .glassmorphism { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         
         @media (max-width: 768px) {
             .mobile-bottom-nav {
                 position: fixed;
-                bottom: 1.5rem;
-                left: 1.5rem;
-                right: 1.5rem;
+                bottom: 0.75rem;
+                left: 0.75rem;
+                right: 0.75rem;
                 z-index: 100;
             }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen pb-32 md:pb-0">
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24 md:pb-0 antialiased selection:bg-orange-500/20 selection:text-[#0A2A5E]">
 
     <!-- Global Header -->
-    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/60">
         <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
             <!-- Left: Branding -->
             <div class="flex items-center gap-2 md:gap-3">
-                <a href="index.php" class="flex items-center gap-2 md:gap-3 group">
-                    <div class="vibrant-gradient text-white p-2 md:p-2.5 rounded-xl md:rounded-2xl shadow-lg group-hover:rotate-12 transition-transform">
-                        <i class="fas fa-tools text-lg md:text-xl"></i>
-                    </div>
-                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">Mboka<span class="text-emerald-500">Hub</span></h1>
+                <a href="index.php" class="flex items-center group">
+                    <img src="assets/images/mbokahub-logo.png" alt="MbokaHub" class="h-11 md:h-13 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform">
                 </a>
             </div>
 
             <!-- Center: Nav Pills -->
-            <nav class="hidden md:flex bg-slate-200/50 p-1.5 rounded-[1.5rem] items-center gap-1">
-                <a href="index.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'bg-white shadow-sm text-emerald-600 font-semibold' : 'text-slate-500 hover:text-slate-900 font-medium'; ?> rounded-full transition-all"><?php echo $t['nav_home'] ?? 'Home'; ?></a>
-                <a href="search.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'search.php' ? 'bg-white shadow-sm text-emerald-600 font-semibold' : 'text-slate-500 hover:text-slate-900 font-medium'; ?> rounded-full transition-all"><?php echo $t['nav_search'] ?? 'Search'; ?></a>
-                <a href="jobs.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'jobs.php' ? 'bg-white shadow-sm text-emerald-600 font-semibold' : 'text-slate-500 hover:text-slate-900 font-medium'; ?> rounded-full transition-all">Jobs</a>
-                <a href="profile.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'profile.php' ? 'bg-white shadow-sm text-emerald-600 font-semibold' : 'text-slate-500 hover:text-slate-900 font-medium'; ?> rounded-full transition-all"><?php echo $t['nav_profile'] ?? 'Profile'; ?></a>
+            <nav class="hidden md:flex bg-slate-100/90 p-1.5 rounded-[1.5rem] items-center gap-1 border border-slate-200/60">
+                <a href="index.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'bg-white shadow-sm text-[#0052A5] font-bold' : 'text-slate-500 hover:text-[#0A2A5E] font-medium'; ?> rounded-full transition-all"><?php echo $t['nav_home'] ?? 'Home'; ?></a>
+                <a href="search.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'search.php' ? 'bg-white shadow-sm text-[#0052A5] font-bold' : 'text-slate-500 hover:text-[#0A2A5E] font-medium'; ?> rounded-full transition-all"><?php echo $t['nav_search'] ?? 'Search'; ?></a>
+                <a href="jobs.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'jobs.php' ? 'bg-white shadow-sm text-[#0052A5] font-bold' : 'text-slate-500 hover:text-[#0A2A5E] font-medium'; ?> rounded-full transition-all">Jobs</a>
+                <a href="profile.php" class="px-6 py-2 <?php echo basename($_SERVER['PHP_SELF']) === 'profile.php' ? 'bg-white shadow-sm text-[#0052A5] font-bold' : 'text-slate-500 hover:text-[#0A2A5E] font-medium'; ?> rounded-full transition-all"><?php echo $t['nav_profile'] ?? 'Profile'; ?></a>
             </nav>
 
             <!-- Right: Actions -->
             <div class="flex items-center gap-2 md:gap-4">
                 <a href="?lang=<?php echo $current_lang === 'en' ? 'sw' : 'en'; ?>" 
-                   class="bg-slate-900 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-xl flex items-center justify-center min-w-[3.5rem] hover:bg-emerald-600 transition-all">
+                   class="bg-[#0A2A5E] text-white px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-md flex items-center justify-center min-w-[3.5rem] hover:bg-orange-500 transition-all">
                     <?php echo strtoupper($current_lang); ?>
                 </a>
                 <?php if ($is_logged_in): ?>
@@ -76,7 +91,7 @@ $user_name = $_SESSION['name'] ?? '';
                         </a>
                     </div>
                 <?php else: ?>
-                    <a href="login.php" class="text-xs md:text-sm font-bold text-slate-600 hover:text-emerald-600 transition-colors">Login</a>
+                    <a href="login.php" class="text-xs md:text-sm font-bold text-[#0A2A5E] hover:text-orange-500 transition-colors">Login</a>
                 <?php endif; ?>
             </div>
         </div>

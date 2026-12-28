@@ -8,13 +8,13 @@ require_once 'includes/translations.php';
 require_once 'includes/rating_helper.php';
 session_start();
 
-$page_title = "Job Details";
-include 'includes/header.php';
-
 if (!isset($_SESSION['user_id']) || !isset($_GET['id'])) {
     header("Location: index.php");
     exit();
 }
+
+$page_title = "Job Details";
+include 'includes/header.php';
 
 $user_id = $_SESSION['user_id'];
 $job_id = (int)$_GET['id'];
@@ -77,13 +77,13 @@ try {
                 <!-- Status Header -->
                 <div class="px-8 py-6 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-emerald-500">
+                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-orange-500">
                             <i class="fas <?php echo $job['icon_class'] ?: 'fa-briefcase'; ?>"></i>
                         </div>
                         <span class="text-xs font-black uppercase tracking-widest text-slate-400"><?php echo htmlspecialchars($job['cat_name'] ?? 'General'); ?></span>
                     </div>
                     <span class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border 
-                        <?php echo ($job['status'] === 'open') ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'; ?>">
+                        <?php echo ($job['status'] === 'open') ? 'bg-blue-50 text-[#0052A5] border-blue-100' : 'bg-indigo-50 text-indigo-600 border-indigo-100'; ?>">
                         <?php echo str_replace('_', ' ', $job['status']); ?>
                     </span>
                 </div>
@@ -145,7 +145,7 @@ try {
                                 <div class="flex items-center justify-between">
                                     <span class="text-[10px] font-black uppercase text-slate-400"><?php echo date('M d, g:i a', strtotime($bid['created_at'])); ?></span>
                                     <?php if ($job['status'] === 'open'): ?>
-                                    <button onclick="acceptBid(<?php echo $bid['id']; ?>)" class="px-6 py-2 bg-emerald-500 text-white rounded-xl font-black text-xs hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-100">
+                                    <button onclick="acceptBid(<?php echo $bid['id']; ?>)" class="px-6 py-2 bg-blue-500 text-white rounded-xl font-black text-xs hover:bg-orange-600 transition-all shadow-lg shadow-blue-900/10">
                                         Accept Proposal
                                     </button>
                                     <?php endif; ?>
@@ -163,7 +163,7 @@ try {
             <div id="bidSection" class="bg-slate-900 rounded-[2.5rem] p-8 md:p-10 text-white shadow-2xl shadow-slate-200">
                 <?php if ($my_bid): ?>
                     <div class="text-center py-6">
-                        <div class="w-16 h-16 bg-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-16 h-16 bg-blue-500/15 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-check text-2xl"></i>
                         </div>
                         <h3 class="text-2xl font-black mb-2">Proposal Submitted</h3>
@@ -176,9 +176,9 @@ try {
                         <div class="space-y-2">
                             <label class="text-[10px] font-black uppercase text-slate-400 ml-1">Your Proposal / Cover Message</label>
                             <textarea name="proposal_text" required rows="4" placeholder="Briefly explain why you're the best fit for this task..." 
-                                class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500/50 outline-none transition-all"></textarea>
+                                class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold placeholder:text-slate-500 focus:ring-2 focus:ring-[#0052A5]/50 outline-none transition-all"></textarea>
                         </div>
-                        <button type="submit" class="w-full py-5 bg-emerald-500 text-white rounded-2xl font-black text-sm hover:bg-emerald-600 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
+                        <button type="submit" class="w-full py-5 bg-blue-500 text-white rounded-2xl font-black text-sm hover:bg-orange-600 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
                             Submit My Pitch
                         </button>
                     </form>
@@ -257,10 +257,10 @@ try {
             <div class="space-y-2">
                 <label class="text-[10px] font-black uppercase text-slate-400 ml-1">Your Review (Optional)</label>
                 <textarea name="comment" rows="4" placeholder="Tell others about the quality of work..." 
-                    class="w-full px-6 py-4 bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-2xl text-slate-900 font-bold outline-none transition-all"></textarea>
+                    class="w-full px-6 py-4 bg-slate-50 border-2 border-transparent focus:border-[#0052A5]/20 rounded-2xl text-slate-900 font-bold outline-none transition-all"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-5 bg-emerald-500 text-white rounded-2xl font-black text-sm hover:bg-emerald-600 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
+            <button type="submit" class="w-full py-5 bg-blue-500 text-white rounded-2xl font-black text-sm hover:bg-orange-600 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
                 Complete Project & Post Review
             </button>
         </form>

@@ -144,7 +144,7 @@ function updateWizardUI() {
     // Indicators
     const steps = indicator.children;
     for (let i = 0; i < steps.length; i++) {
-        steps[i].className = `w-8 h-1.5 rounded-full ${i + 1 <= activeStep ? 'bg-emerald-500' : 'bg-slate-200'}`;
+        steps[i].className = `w-8 h-1.5 rounded-full ${i + 1 <= activeStep ? 'bg-blue-500' : 'bg-slate-200'}`;
     }
 }
 
@@ -177,7 +177,7 @@ function submitJobRequest() {
         if (data.success) {
             document.getElementById('modal-content').innerHTML = `
                 <div class="text-center py-10 animate-in zoom-in duration-500">
-                    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div class="w-20 h-20 bg-orange-50 text-[#0052A5] rounded-full flex items-center justify-center mx-auto mb-6">
                         <i class="fas fa-check text-4xl"></i>
                     </div>
                     <h2 class="text-2xl font-black text-slate-900 mb-2">Job Posted!</h2>
@@ -206,7 +206,7 @@ function openFundiModal(id) {
     // Show loading
     content.innerHTML = `
         <div class="flex flex-col items-center py-20 text-slate-300">
-            <i class="fas fa-circle-notch fa-spin text-4xl mb-4 text-emerald-500"></i>
+            <i class="fas fa-circle-notch fa-spin text-4xl mb-4 text-orange-500"></i>
             <p class="font-bold text-sm tracking-widest uppercase">Loading Fundi Details...</p>
         </div>`;
 
@@ -224,7 +224,7 @@ function openFundiModal(id) {
                     </div>
                     <div>
                         <h2 class="text-2xl md:text-3xl font-black text-slate-900">${data.first_name} ${data.last_name}</h2>
-                        <p class="text-emerald-600 font-bold uppercase tracking-widest text-xs">${data.specialization}</p>
+                        <p class="text-[#0052A5] font-bold uppercase tracking-widest text-xs">${data.specialization}</p>
                     </div>
                 </div>
                 
@@ -238,7 +238,7 @@ function openFundiModal(id) {
                     <div class="bg-slate-50 p-4 rounded-2xl">
                         <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Location</p>
                         <p class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fas fa-location-dot text-emerald-500"></i> ${data.location}
+                            <i class="fas fa-location-dot text-orange-500"></i> ${data.location}
                         </p>
                     </div>
                 </div>
@@ -250,7 +250,7 @@ function openFundiModal(id) {
 
                 <div class="flex flex-col sm:flex-row gap-4">
                     <button onclick="handleDirectHire(${id}, '${data.first_name} ${data.last_name}', ${data.category_id})" 
-                            class="flex-1 bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 transition-all shadow-xl shadow-slate-200">
+                            class="flex-1 bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-orange-600 transition-all shadow-xl shadow-slate-200">
                         Hire Now
                     </button>
                     <button onclick="window.location.href='fundi/portfolio/index.php?id=${id}'" 
@@ -269,7 +269,7 @@ function openJobModal(id) {
     
     content.innerHTML = `
         <div class="flex flex-col items-center py-20 text-slate-300">
-            <i class="fas fa-circle-notch fa-spin text-4xl mb-4 text-emerald-500"></i>
+            <i class="fas fa-circle-notch fa-spin text-4xl mb-4 text-orange-500"></i>
             <p class="font-bold text-sm tracking-widest uppercase">Loading Job Info...</p>
         </div>`;
 
@@ -282,7 +282,7 @@ function openJobModal(id) {
             }
             content.innerHTML = `
                 <div class="flex items-center gap-5 mb-8">
-                    <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-500 text-2xl shadow-sm">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-orange-500 text-2xl shadow-sm">
                         <i class="fas ${data.icon_class}"></i>
                     </div>
                     <div>
@@ -301,7 +301,7 @@ function openJobModal(id) {
                     </div>
                     <div class="text-right">
                         <p class="text-slate-400 text-[10px] font-bold uppercase mb-1">Location</p>
-                        <p class="font-bold text-sm text-emerald-400">${data.location}</p>
+                        <p class="font-bold text-sm text-orange-400">${data.location}</p>
                     </div>
                 </div>
 
@@ -315,10 +315,10 @@ function openJobModal(id) {
                     <form id="bid-form">
                         <input type="hidden" name="job_id" value="${id}">
                         <textarea name="proposal_text" rows="4" 
-                            class="w-full bg-white border-2 border-slate-100 rounded-2xl p-4 text-sm focus:border-emerald-500 focus:outline-none transition-all mb-4" 
+                            class="w-full bg-white border-2 border-slate-100 rounded-2xl p-4 text-sm focus:border-[#0052A5] focus:outline-none transition-all mb-4" 
                             placeholder="Tell the client why you are the best fit for this job..."></textarea>
                         <div class="flex gap-3">
-                            <button type="submit" class="flex-1 bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all">
+                            <button type="submit" class="flex-1 bg-blue-500 text-white py-3 rounded-xl font-bold hover:bg-orange-600 transition-all">
                                 Send Proposal
                             </button>
                             <button type="button" onclick="toggleBidForm()" class="flex-1 bg-slate-200 text-slate-600 py-3 rounded-xl font-bold hover:bg-slate-300 transition-all">
@@ -334,7 +334,7 @@ function openJobModal(id) {
                              <i class="fas fa-times-circle"></i> Drop this Job
                         </button>
                     ` : `
-                        <button id="apply-btn" onclick="toggleBidForm()" class="flex-[2] bg-emerald-500 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-emerald-100">
+                        <button id="apply-btn" onclick="toggleBidForm()" class="flex-[2] bg-blue-500 text-white py-4 rounded-2xl font-bold hover:bg-orange-600 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-blue-900/10">
                             Apply to this Job
                         </button>
                     `}

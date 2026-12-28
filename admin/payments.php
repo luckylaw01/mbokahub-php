@@ -25,7 +25,7 @@ try {
     <div>
         <h2 class="text-4xl font-black text-slate-900 tracking-tight">Treasury & Ledger</h2>
         <p class="text-slate-500 font-bold flex items-center gap-2">
-            <i class="fas fa-shield-check text-emerald-500 text-xs"></i>
+            <i class="fas fa-shield-check text-orange-500 text-xs"></i>
             Financial Integrity Module v1.0
         </p>
     </div>
@@ -64,7 +64,7 @@ try {
         <div class="relative">
             <p class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4">Platform Revenue</p>
             <h3 class="text-4xl font-black text-white mb-2">KES <?php echo number_format($total_volume * 0.10); ?></h3>
-            <p class="text-xs font-bold text-emerald-400">10% Protocol Fee</p>
+            <p class="text-xs font-bold text-orange-400">10% Protocol Fee</p>
         </div>
     </div>
 </div>

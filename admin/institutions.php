@@ -70,7 +70,7 @@ $stats = $stats_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
                 <p class="text-xl font-black text-slate-900"><?php echo $stats[$inst['id']] ?? 0; ?></p>
             </div>
             <?php if($inst['is_partner']): ?>
-            <div class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-[9px] font-black uppercase tracking-widest border border-emerald-100">
+            <div class="px-3 py-1 bg-blue-50 text-[#0052A5] rounded-lg text-[9px] font-black uppercase tracking-widest border border-blue-100">
                 Official Partner
             </div>
             <?php endif; ?>

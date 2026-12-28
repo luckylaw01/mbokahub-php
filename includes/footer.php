@@ -1,20 +1,20 @@
     <!-- Mobile Bottom Navigation -->
     <div class="md:hidden mobile-bottom-nav">
-        <div class="bg-slate-900/95 backdrop-blur-xl rounded-[2rem] p-1 flex justify-between items-center border border-white/10 shadow-2xl mx-4 mb-4">
-            <a href="index.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'bg-white text-emerald-600 rounded-[1.5rem]' : 'text-slate-400 hover:text-white'; ?> transition-all active:scale-95">
+        <div class="bg-[#0A2A5E]/95 backdrop-blur-xl rounded-[2rem] p-1 flex justify-between items-center border border-white/15 shadow-2xl mx-4 mb-4">
+            <a href="index.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'bg-white text-orange-600 rounded-[1.5rem]' : 'text-slate-300 hover:text-white'; ?> transition-all active:scale-95">
                 <i class="fas fa-home text-sm mb-0.5"></i>
                 <span class="text-[8px] font-bold uppercase tracking-widest">Home</span>
             </a>
-            <a href="search.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'search.php' ? 'bg-white text-emerald-600 rounded-[1.5rem]' : 'text-slate-400 hover:text-white'; ?> transition-all active:scale-95">
+            <a href="search.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'search.php' ? 'bg-white text-orange-600 rounded-[1.5rem]' : 'text-slate-300 hover:text-white'; ?> transition-all active:scale-95">
                 <i class="fas fa-search text-sm mb-0.5"></i>
                 <span class="text-[8px] font-bold uppercase tracking-widest">Search</span>
             </a>
-            <a href="jobs.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'jobs.php' ? 'bg-white text-emerald-600 rounded-[1.5rem]' : 'text-slate-400 hover:text-white'; ?> transition-all active:scale-95">
+            <a href="jobs.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'jobs.php' ? 'bg-white text-orange-600 rounded-[1.5rem]' : 'text-slate-300 hover:text-white'; ?> transition-all active:scale-95">
                 <i class="fas fa-briefcase text-sm mb-0.5"></i>
                 <span class="text-[8px] font-bold uppercase tracking-widest">Jobs</span>
             </a>
-            <a href="profile.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'profile.php' ? 'bg-white text-emerald-600 rounded-[1.5rem]' : 'text-slate-400 hover:text-white'; ?> transition-all active:scale-95">
-                <div class="w-4 h-4 rounded-full flex items-center justify-center mb-0.5 <?php echo basename($_SERVER['PHP_SELF']) === 'profile.php' ? 'text-emerald-600' : 'text-slate-400'; ?>">
+            <a href="profile.php" class="flex-1 flex flex-col items-center justify-center py-1.5 <?php echo basename($_SERVER['PHP_SELF']) === 'profile.php' ? 'bg-white text-orange-600 rounded-[1.5rem]' : 'text-slate-300 hover:text-white'; ?> transition-all active:scale-95">
+                <div class="w-4 h-4 rounded-full flex items-center justify-center mb-0.5 <?php echo basename($_SERVER['PHP_SELF']) === 'profile.php' ? 'text-orange-600' : 'text-slate-300'; ?>">
                     <?php echo isset($_SESSION['user_id']) ? '<span class="font-black text-[10px]">' . substr($_SESSION['name'], 0, 1) . '</span>' : '<i class="fas fa-user text-sm"></i>'; ?>
                 </div>
                 <span class="text-[8px] font-bold uppercase tracking-widest">Profile</span>
@@ -51,8 +51,8 @@
             <div class="p-4 bg-white border-t border-slate-100">
                 <div class="relative">
                     <input type="text" id="ai-input" placeholder="<?php echo $t['ai_placeholder'] ?? 'Ask about job pricing...'; ?>" 
-                           class="w-full bg-slate-50 border-2 border-transparent focus:border-emerald-500/20 rounded-xl px-4 py-3 text-xs font-bold outline-none transition-all pr-12">
-                    <button onclick="sendAIQuery()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-slate-900 text-white rounded-lg flex items-center justify-center hover:bg-emerald-500 transition-all">
+                           class="w-full bg-slate-50 border-2 border-transparent focus:border-orange-500/30 rounded-xl px-4 py-3 text-xs font-bold outline-none transition-all pr-12">
+                    <button onclick="sendAIQuery()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-[#0A2A5E] text-white rounded-lg flex items-center justify-center hover:bg-orange-500 transition-all">
                         <i class="fas fa-paper-plane text-[10px]"></i>
                     </button>
                 </div>
@@ -71,14 +71,14 @@
     </div>
 
     <!-- Scripts -->
-    <script src="assets/js/main.js?v=20260425"></script>
-    <footer class="bg-white border-t border-slate-100 py-12 md:py-20 mt-20">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 text-center">
-            <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-4">© 2024 MbokaHub Artisan Marketplace</p>
-            <div class="flex items-center justify-center gap-6">
-                <a href="#" class="text-slate-400 hover:text-emerald-500 transition-colors"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" class="text-slate-400 hover:text-emerald-500 transition-colors"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="text-slate-400 hover:text-emerald-500 transition-colors"><i class="fab fa-instagram"></i></a>
+    <script src="assets/js/main.js?v=20261223" defer></script>
+    <footer class="bg-white border-t border-slate-100 py-8 md:py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-slate-400 text-xs font-semibold tracking-wide">&copy; <?php echo date('Y'); ?> MbokaHub Artisan Marketplace. All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="#" aria-label="Facebook" class="text-slate-400 hover:text-[#0052A5] transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter" class="text-slate-400 hover:text-orange-500 transition-colors"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram" class="text-slate-400 hover:text-orange-500 transition-colors"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </footer>
